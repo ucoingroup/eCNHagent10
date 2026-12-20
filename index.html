@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eCNH Agent 专题 · 全球 Web3 友好枢纽 × 万亿美元行业落地闭环</title>
+<meta name="description" content="eCNH Agent 专题：全球 Web3 最友好前 10 国家与城市 × 全球前 10 万亿美元行业，10 个机器人、10 个技能、8 种落地方法与方案生成器，形成从发现到结算的完整闭环。中国大陆除外。">
+<style>
+:root{
+  --bg:#070b13; --bg2:#0b1120; --panel:#101827; --panel2:#151f31; --line:rgba(255,255,255,.09);
+  --line2:rgba(255,255,255,.16); --text:#e9eef8; --muted:#8a97ad; --faint:#5d6a80;
+  --gold:#e9b45c; --gold2:#f7d694; --cyan:#4fd6c1; --violet:#9b8cf8; --red:#e4706c; --blue:#6aa8ff;
+  --glow:rgba(233,180,92,.14); --shadow:0 18px 48px rgba(0,0,0,.42);
+}
+html[data-theme="light"]{
+  --bg:#f4f7fc; --bg2:#eaf0f8; --panel:#ffffff; --panel2:#f2f6fd; --line:rgba(16,28,50,.10);
+  --line2:rgba(16,28,50,.18); --text:#14203a; --muted:#5b6b85; --faint:#8290a6;
+  --gold:#a9700d; --gold2:#c68b1b; --cyan:#0f8a78; --violet:#6a55d8; --red:#c0453f; --blue:#2f6fd0;
+  --glow:rgba(169,112,13,.10); --shadow:0 16px 40px rgba(30,54,92,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 520px at 12% -10%,var(--glow),transparent 70%),radial-gradient(760px 480px at 92% 8%,rgba(79,214,193,.07),transparent 70%)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+::selection{background:rgba(233,180,92,.3)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+.hide{display:none!important}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:22px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1204;display:grid;place-items:center;font-weight:900;font-size:15px;box-shadow:0 4px 18px rgba(233,180,92,.28)}
+.brand small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.18em;line-height:1}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{padding:7px 11px;border-radius:8px;font-size:13px;color:var(--muted);white-space:nowrap;transition:.18s}
+.nav a:hover{color:var(--text);background:var(--panel2)}
+.nav a.on{color:var(--gold);background:var(--glow)}
+.tools{display:flex;gap:8px;align-items:center}
+.iconbtn{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--muted);display:grid;place-items:center;font-size:15px;transition:.18s}
+.iconbtn:hover{color:var(--gold);border-color:var(--gold)}
+.btn{border:1px solid var(--line2);background:var(--panel2);color:var(--text);padding:9px 15px;border-radius:10px;font-size:13px;font-weight:650;transition:.18s;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1204;border-color:transparent;font-weight:800}
+.btn.primary:hover{box-shadow:0 8px 26px rgba(233,180,92,.28)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 11px;font-size:12px;border-radius:8px}
+
+/* hero */
+.hero{padding:74px 0 54px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.2em;color:var(--gold);border:1px solid var(--line2);background:var(--glow);padding:6px 13px;border-radius:99px;font-weight:700}
+.hero h1{font-size:clamp(32px,4.6vw,58px);line-height:1.16;margin:22px 0 16px;letter-spacing:-.02em;font-weight:850}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold),var(--gold2) 45%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:16px;color:var(--muted);max-width:820px;margin:0 0 26px}
+.hero .lede b{color:var(--text);font-weight:700}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 18px;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(var(--gold),transparent)}
+.stat .v{font-size:29px;font-weight:850;line-height:1.1;color:var(--gold2);letter-spacing:-.02em}
+.stat .k{font-size:12px;color:var(--muted);margin-top:6px}
+.notice{display:flex;gap:12px;align-items:flex-start;margin-top:26px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;background:var(--panel);font-size:12.5px;color:var(--muted)}
+.notice b{color:var(--text)}
+.notice .tagx{color:var(--gold);font-weight:800;white-space:nowrap}
+
+/* sections */
+section{padding:64px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.shead{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.shead .idx{font-size:12px;color:var(--gold);letter-spacing:.22em;font-weight:800}
+.shead h2{font-size:clamp(23px,2.6vw,33px);margin:4px 0 7px;letter-spacing:-.01em}
+.shead p{margin:0;color:var(--muted);font-size:13.5px;max-width:760px}
+.shead .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:12px;padding:6px 12px;border-radius:99px;transition:.18s}
+.chip:hover{color:var(--text);border-color:var(--line2)}
+.chip.on{background:var(--glow);border-color:var(--gold);color:var(--gold);font-weight:700}
+.field{background:var(--panel);border:1px solid var(--line2);color:var(--text);border-radius:9px;padding:8px 11px;font-size:13px;outline:none;min-width:170px}
+.field:focus{border-color:var(--gold)}
+select.field{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 15px) 51%,calc(100% - 10px) 51%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
+select.field option{background:var(--panel);color:var(--text)}
+
+/* cards */
+.grid{display:grid;gap:13px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:19px;transition:.2s;position:relative;overflow:hidden}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.card .no{font-size:11px;color:var(--faint);letter-spacing:.14em;font-weight:800}
+.card h3{font-size:16.5px;margin:7px 0 3px;letter-spacing:-.01em}
+.card .en{font-size:11px;color:var(--faint);letter-spacing:.04em;margin-bottom:11px}
+.card p{font-size:13px;color:var(--muted);margin:0 0 13px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:5px 0;border-top:1px dashed var(--line)}
+.kv .k{color:var(--faint);white-space:nowrap}
+.kv .v{color:var(--text);text-align:right;font-weight:600}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+.t{font-size:10.5px;padding:3px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.t.g{color:var(--gold);border-color:rgba(233,180,92,.35);background:var(--glow)}
+.t.c{color:var(--cyan);border-color:rgba(79,214,193,.3)}
+.t.v{color:var(--violet);border-color:rgba(155,140,248,.3)}
+.rank{position:absolute;right:16px;top:12px;font-size:34px;font-weight:900;color:var(--line2);line-height:1;letter-spacing:-.05em}
+.score{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--gold);font-weight:800}
+
+/* matrix */
+.matrix-wrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.matrix-scroll{overflow:auto;max-height:640px}
+table.mx{border-collapse:separate;border-spacing:0;width:100%;min-width:1160px;font-size:12px}
+table.mx th,table.mx td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0}
+table.mx thead th{position:sticky;top:0;z-index:3;background:var(--panel2);color:var(--muted);font-weight:650;height:82px;vertical-align:bottom;text-align:center;padding:8px 6px;font-size:11px;line-height:1.4}
+table.mx thead th:first-child{left:0;z-index:5;text-align:left;padding-left:16px;min-width:186px}
+table.mx tbody th{position:sticky;left:0;z-index:2;background:var(--panel);text-align:left;padding:10px 16px;font-size:12.5px;min-width:186px;font-weight:650}
+table.mx tbody th small{display:block;color:var(--faint);font-weight:500;font-size:10.5px}
+.mcell{display:grid;place-items:center;height:46px;font-weight:800;font-size:12px;cursor:pointer;transition:.15s;position:relative}
+.mcell:hover{outline:2px solid var(--gold);outline-offset:-2px;z-index:1}
+.mcell.best:after{content:"";position:absolute;right:4px;top:4px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.legend{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);flex-wrap:wrap}
+.legend .bar{width:170px;height:8px;border-radius:99px;background:linear-gradient(90deg,rgba(233,180,92,.08),rgba(233,180,92,.85))}
+
+/* bars */
+.barrow{display:flex;align-items:center;gap:12px;margin-bottom:11px;font-size:13px}
+.barrow .nm{width:210px;flex:none;color:var(--text)}
+.barrow .track{flex:1;height:9px;background:var(--panel2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.barrow .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.barrow .val{width:88px;text-align:right;color:var(--gold);font-weight:800;font-size:12.5px}
+
+/* methods */
+.method{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:9px;transition:.2s}
+.method:hover{border-color:var(--gold);transform:translateY(-2px)}
+.method .top{display:flex;align-items:center;gap:10px}
+.method .top .n{width:30px;height:30px;border-radius:9px;background:var(--glow);border:1px solid rgba(233,180,92,.3);color:var(--gold);display:grid;place-items:center;font-weight:850;font-size:13px;flex:none}
+.method h3{font-size:15.5px;margin:0}
+.method p{font-size:12.8px;color:var(--muted);margin:0;flex:1}
+.method .meta{display:flex;gap:7px;flex-wrap:wrap}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
+.phase{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:20px}
+.phase .ph{font-size:11px;letter-spacing:.16em;color:var(--cyan);font-weight:800}
+.phase h4{margin:7px 0 12px;font-size:17px}
+.phase ul{margin:0;padding-left:17px;color:var(--muted);font-size:12.8px}
+.phase li{margin-bottom:6px}
+.phase li b{color:var(--text)}
+
+/* builder */
+.builder{display:grid;grid-template-columns:390px 1fr;gap:16px;align-items:start}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.pane h3{margin:0 0 4px;font-size:18px}
+.pane .sub{font-size:12.5px;color:var(--muted);margin:0 0 20px}
+.fl{margin-bottom:17px}
+.fl label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:7px}
+.fl label span{color:var(--faint);font-weight:500}
+.fl select,.fl input{width:100%}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{font-size:11.5px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);transition:.15s;text-align:left}
+.pick button:hover{color:var(--text);border-color:var(--line2)}
+.pick button.on{background:var(--glow);border-color:var(--gold);color:var(--gold);font-weight:700}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:420px}
+.plan-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--panel2);flex-wrap:wrap}
+.plan-head .ttl{font-size:15px;font-weight:800;margin-right:auto}
+.plan-head .fit{font-size:12px;color:var(--cyan);font-weight:800}
+.plan-body{padding:20px;max-height:660px;overflow:auto}
+.pblock{margin-bottom:20px}
+.pblock h4{font-size:12px;letter-spacing:.14em;color:var(--gold);margin:0 0 10px;font-weight:800;text-transform:uppercase}
+.pblock p{font-size:13.2px;color:var(--muted);margin:0 0 8px}
+.pblock ol,.pblock ul{margin:0;padding-left:19px;font-size:13px;color:var(--muted)}
+.pblock li{margin-bottom:7px}
+.pblock li b{color:var(--text)}
+.kpigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px}
+.kpi .n{font-size:17px;font-weight:850;color:var(--gold2)}
+.kpi .l{font-size:10.5px;color:var(--faint);margin-top:3px}
+.flowline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px}
+.flowline .node{background:var(--glow);border:1px solid rgba(233,180,92,.3);color:var(--gold);padding:5px 9px;border-radius:7px;font-weight:700}
+.flowline .arw{color:var(--faint)}
+.empty{display:grid;place-items:center;text-align:center;min-height:390px;color:var(--faint);padding:30px}
+.empty .big{font-size:44px;color:var(--line2);font-weight:900;margin-bottom:10px}
+.saved{margin-top:16px}
+.saved .item{display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:8px;font-size:12.5px}
+.saved .item .nm{flex:1;color:var(--text);font-weight:650}
+.saved .item .dt{color:var(--faint);font-size:11px}
+
+/* loop */
+.loop{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+.lstep{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px 14px;cursor:pointer;transition:.2s;position:relative}
+.lstep:hover,.lstep.on{border-color:var(--gold);transform:translateY(-3px)}
+.lstep .sn{font-size:11px;color:var(--gold);font-weight:850;letter-spacing:.12em}
+.lstep h4{font-size:13.5px;margin:8px 0 7px}
+.lstep p{font-size:11.5px;color:var(--muted);margin:0}
+.loopdetail{margin-top:14px;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.loopdetail h4{margin:0 0 8px;font-size:15px}
+.loopdetail p{font-size:13px;color:var(--muted);margin:0 0 8px}
+.loopdetail .lbl{font-size:10.5px;letter-spacing:.14em;color:var(--faint);font-weight:800;margin-bottom:6px}
+
+/* footer / ecnh */
+footer{background:var(--bg2);padding:56px 0 30px;position:relative;z-index:1}
+.ecnh-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.fbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.fbox h3{font-size:15px;margin:0 0 4px}
+.fbox .sub{font-size:11.5px;color:var(--faint);margin:0 0 14px}
+.ca{display:flex;align-items:center;gap:9px;background:var(--panel2);border:1px dashed var(--line2);border-radius:9px;padding:11px 12px;font-size:11.5px;word-break:break-all;color:var(--gold2);margin-bottom:13px}
+.ca .lbl{color:var(--faint);font-size:10px;letter-spacing:.1em;flex:none}
+.links{display:flex;flex-direction:column;gap:7px}
+.links a{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);font-size:12.5px;transition:.18s}
+.links a:hover{border-color:var(--gold);color:var(--gold);transform:translateX(3px)}
+.links a .ic{width:20px;height:20px;border-radius:6px;background:var(--glow);color:var(--gold);display:grid;place-items:center;font-size:10px;font-weight:800;flex:none}
+.links a .ar{margin-left:auto;color:var(--faint)}
+.facts{font-size:12.5px;color:var(--muted)}
+.facts div{padding:7px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
+.facts div:last-child{border:0}
+.facts b{color:var(--text);font-weight:650;flex:none;width:88px}
+.disclaimer{margin-top:20px;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:0 10px 10px 0;background:var(--panel);font-size:12px;color:var(--muted);line-height:1.8}
+.disclaimer b{color:var(--text)}
+.sources{margin-top:16px;font-size:11.5px;color:var(--faint);line-height:1.9}
+.sources b{color:var(--muted)}
+.foot-end{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--faint)}
+
+/* drawer + toast */
+.mask{position:fixed;inset:0;background:rgba(2,5,12,.66);backdrop-filter:blur(3px);z-index:90;opacity:0;pointer-events:none;transition:.22s}
+.mask.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(480px,94vw);background:var(--bg2);border-left:1px solid var(--line2);z-index:91;transform:translateX(102%);transition:.28s cubic-bezier(.2,.8,.2,1);overflow:auto;box-shadow:-20px 0 60px rgba(0,0,0,.4)}
+.drawer.on{transform:none}
+.drawer .dh{position:sticky;top:0;background:var(--bg2);border-bottom:1px solid var(--line);padding:18px 22px;display:flex;align-items:center;gap:12px;z-index:2}
+.drawer .dh h3{margin:0;font-size:16px;flex:1}
+.drawer .db{padding:22px}
+.drawer .db h4{font-size:11.5px;letter-spacing:.14em;color:var(--gold);margin:22px 0 10px;font-weight:800}
+.drawer .db h4:first-child{margin-top:0}
+.drawer .db p{font-size:13px;color:var(--muted);margin:0 0 10px}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:12.5px}
+.mini b{display:block;color:var(--text);font-size:13.5px;margin-bottom:3px}
+.mini span{color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--panel2);border:1px solid var(--gold);color:var(--text);padding:11px 20px;border-radius:10px;font-size:13px;z-index:120;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1100px){
+  .stats{grid-template-columns:repeat(3,1fr)} .g5,.g3{grid-template-columns:repeat(2,1fr)}
+  .builder{grid-template-columns:1fr} .loop{grid-template-columns:repeat(4,1fr)}
+  .ecnh-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .wrap{padding:0 16px} .hero{padding:48px 0 36px} section{padding:44px 0}
+  .stats,.g2,.g3,.g5,.road,.ecnh-grid,.loop,.loopdetail,.kpigrid{grid-template-columns:1fr}
+  .nav{display:none} .barrow .nm{width:120px} .barrow .val{width:70px}
+  .shead .right{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a href="#overview" class="brand"><span class="mark">e</span><span>eCNH AGENT<small>GLOBAL DEPLOYMENT DESK</small></span></a>
+    <nav class="nav" id="nav">
+      <a href="#overview">概览</a><a href="#matrix">交叉矩阵</a><a href="#regions">十大枢纽</a>
+      <a href="#industries">万亿行业</a><a href="#bots">10 机器人</a><a href="#skills">10 技能</a>
+      <a href="#methods">落地方法</a><a href="#builder">方案生成器</a><a href="#loop">闭环</a><a href="#ecnh">eCNH 信息</a>
+    </nav>
+    <div class="tools">
+      <a class="btn sm" href="skills-lab.html" title="10 个技能的可运行代码与闭环执行器">技能实验室</a>
+      <button class="iconbtn" id="themeBtn" title="切换明暗主题">◐</button>
+      <a class="btn sm primary" href="#builder">生成方案</a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="overview">
+    <span class="eyebrow">SPECIAL REPORT / 2026 · 中国大陆除外</span>
+    <h1>eCNH Agent<br><em>全球落地专题</em></h1>
+    <p class="lede">在 <b>全球 Web3 最友好的前 10 个国家与城市</b>、以及 <b>经济体量超万亿美元的全球前 10 大行业</b>里，用 <b>10 个机器人 + 10 个技能</b>把 eCNH 从「链上资产」推进到「可用应用」：给出方法、方式、优先级与 90 天路线图，并用方案生成器把选区、选行业、配能力、出 MVP、回流结算串成闭环。</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#builder">打开方案生成器 →</a>
+      <a class="btn" href="#matrix">查看 10 × 10 机会矩阵</a>
+      <a class="btn ghost" href="#ecnh">eCNH 信息与链接</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v num">10</div><div class="k">Web3 友好国家 / 城市枢纽</div></div>
+      <div class="stat"><div class="v num">10</div><div class="k">万亿美元级全球行业</div></div>
+      <div class="stat"><div class="v num">10</div><div class="k">可交付 Agent 机器人</div></div>
+      <div class="stat"><div class="v num">10</div><div class="k">可复用原子技能</div></div>
+      <div class="stat"><div class="v num">100</div><div class="k">地区 × 行业机会组合</div></div>
+    </div>
+    <div class="notice"><span class="tagx">范围与口径</span><div><b>中国大陆除外</b>：本专题的落地辖区、目标市场与合规围栏均不含中国大陆；中国香港作为独立司法辖区单独列示。行业采用 <b>IBISWorld 2025 全球营收最高的 10 大行业</b>（均 ≥ 1 万亿美元，营收口径，行业间存在包含关系，不与增加值或资产存量混用）；辖区采用 <b>Henley Crypto Adoption Index 2026 前 10</b>，并参照 Multipolitan 2026 加密友好城市指数与 Bybit WCR 2025 补充城市与牌照数据。所有数值为公开资料整理，非实时行情。</div></div>
+  </section>
+
+  <!-- MATRIX -->
+  <section id="matrix">
+    <div class="shead">
+      <div><div class="idx">01 / OPPORTUNITY MATRIX</div><h2>10 枢纽 × 10 行业 机会矩阵</h2><p>每个单元格是「辖区友好度 × 行业体量 × 监管适配 × eCNH 结算契合度」的综合匹配分（40–98）。点击任意格子查看推荐机器人、技能与 MVP，并可直接送入方案生成器。</p></div>
+      <div class="right"><span class="chip on" id="mxHint">点击单元格查看组合详情</span></div>
+    </div>
+    <div class="matrix-wrap">
+      <div class="matrix-scroll"><table class="mx" id="mxTable"></table></div>
+      <div class="legend"><span>匹配度</span><span>低</span><span class="bar"></span><span>高</span><span style="margin-left:auto">金色圆点 = 该行最优组合 · 横向可滚动 · 首列固定</span></div>
+    </div>
+  </section>
+
+  <!-- REGIONS -->
+  <section id="regions">
+    <div class="shead">
+      <div><div class="idx">02 / JURISDICTIONS</div><h2>全球 Web3 最友好前 10 国家与城市</h2><p>Henley Crypto Adoption Index 2026 国家榜前 10（满分 60），配代表城市、监管机构、税负与持牌生态。中国大陆不在列；中国香港按独立司法辖区列示。</p></div>
+      <div class="right"><input class="field" id="regionSearch" placeholder="搜索辖区 / 城市 / 监管"></div>
+    </div>
+    <div class="grid g5" id="regionGrid"></div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section id="industries">
+    <div class="shead">
+      <div><div class="idx">03 / TRILLION-DOLLAR INDUSTRIES</div><h2>经济体量上万亿的全球前 10 大行业</h2><p>IBISWorld 2025 年全球营收最高的 10 个行业，单位：万亿美元。规模决定结算与资金流的上限，eCNH Agent 的切入点统一放在「可编程结算 / 对账 / 现金流分配」。</p></div>
+    </div>
+    <div class="pane" style="margin-bottom:16px" id="indBars"></div>
+    <div class="grid g5" id="indGrid"></div>
+  </section>
+
+  <!-- BOTS -->
+  <section id="bots">
+    <div class="shead">
+      <div><div class="idx">04 / AGENT BOTS</div><h2>10 个 eCNH Agent 机器人</h2><p>每个机器人 = 一个可独立交付的应用，绑定目标辖区、目标行业与技能依赖，含 MVP、交付周期与验收 KPI。点击卡片查看完整定义。</p></div>
+      <div class="right"><span class="chip" data-botfilter="all">全部</span><span class="chip" data-botfilter="fast">最快落地</span><span class="chip" data-botfilter="settle">结算类</span><span class="chip" data-botfilter="infra">基础设施类</span></div>
+    </div>
+    <div class="grid g5" id="botGrid"></div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="shead">
+      <div><div class="idx">05 / ATOMIC SKILLS</div><h2>10 个可复用技能</h2><p>技能是机器人的最小能力单元：先做技能，再拼机器人，是「尽快落地做应用」的最短路径。载体统一为 HTTP API / MCP 工具 / 链上只读调用 / 合约方法四类。</p></div>
+      <div class="right"><a class="btn sm primary" href="skills-lab.html">运行技能 / 查看代码 →</a><span class="chip on">运行时 v1.0 已接入</span></div>
+    </div>
+    <div class="grid g5" id="skillGrid"></div>
+  </section>
+
+  <!-- METHODS -->
+  <section id="methods">
+    <div class="shead">
+      <div><div class="idx">06 / GO-TO-MARKET</div><h2>有哪些方法方式，尽快落地做应用</h2><p>8 条可并行推进的落地路径，按依赖复杂度从轻到重排列；前置结论：<b>技能先行、机器人后置、合约最后</b>，先用只读数据与现有流动性做出可用应用，再逐步接结算。</p></div>
+    </div>
+    <div class="grid g4" id="methodGrid" style="grid-template-columns:repeat(4,1fr)"></div>
+    <div class="road" id="road"></div>
+  </section>
+
+  <!-- BUILDER -->
+  <section id="builder">
+    <div class="shead">
+      <div><div class="idx">07 / PLAN BUILDER</div><h2>落地方案生成器（闭环入口）</h2><p>选辖区、行业、机器人、技能与落地方式，一键产出可执行的 MVP 方案：实施步骤、合规清单、验收 KPI、技术栈与 eCNH 结算流。方案可复制、导出并存入本地方案库。</p></div>
+    </div>
+    <div class="builder">
+      <div class="pane">
+        <h3>配置你的组合</h3><p class="sub">所有选择实时生效，结果保存在本机浏览器。</p>
+        <div class="fl"><label>落地辖区 <span>10 选 1</span></label><select class="field" id="selRegion"></select></div>
+        <div class="fl"><label>目标行业 <span>10 选 1</span></label><select class="field" id="selInd"></select></div>
+        <div class="fl"><label>启用机器人 <span id="botCount">0 / 3</span></label><div class="pick" id="pickBots"></div></div>
+        <div class="fl"><label>挂载技能 <span id="skillCount">0 / 5</span></label><div class="pick" id="pickSkills"></div></div>
+        <div class="fl"><label>落地方式 <span>8 选 1</span></label><select class="field" id="selMethod"></select></div>
+        <div class="fl"><label>交付周期 <span>影响步骤与 KPI</span></label><select class="field" id="selCycle"><option value="2">2 周 · 验证版</option><option value="6" selected>6 周 · 试点版</option><option value="12">12 周 · 生产版</option></select></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="genBtn">生成落地方案</button><button class="btn" id="resetBtn">重置</button></div>
+      </div>
+      <div>
+        <div class="plan" id="planPane">
+          <div class="plan-head"><span class="ttl" id="planTitle">方案预览</span><span class="fit" id="planFit"></span>
+            <button class="btn sm" id="copyBtn">复制</button><button class="btn sm" id="mdBtn">下载 .md</button><button class="btn sm" id="jsonBtn">下载 .json</button><button class="btn sm primary" id="saveBtn">存入方案库</button>
+          </div>
+          <div class="plan-body" id="planBody"><div class="empty"><div><div class="big">10 × 10</div><p>尚未生成方案。选好组合后点击「生成落地方案」，<br>或从机会矩阵中点击任一单元格自动带入。</p></div></div></div>
+        </div>
+        <div class="saved"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><b style="font-size:13.5px">我的方案库</b><span style="font-size:11.5px;color:var(--faint)" id="savedCount">0 个方案</span><button class="btn sm ghost" id="clearSaved" style="margin-left:auto">清空</button></div><div id="savedList"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOOP -->
+  <section id="loop">
+    <div class="shead">
+      <div><div class="idx">08 / CLOSED LOOP</div><h2>从发现到结算的完整闭环</h2><p>七步闭环：每一步都有明确输入、动作与可验证输出，最后一步的链上数据回流第一步，让矩阵与方案持续被真实数据修正，而不是一次性报告。点击步骤查看定义。</p></div>
+      <div class="right"><a class="btn sm primary" href="skills-lab.html?loop=1">运行完整闭环演示 →</a><span class="chip" id="loopRuntime">等待运行时数据</span></div>
+    </div>
+    <div class="loop" id="loopGrid"></div>
+    <div class="loopdetail" id="loopDetail"></div>
+  </section>
+</main>
+
+<!-- FOOTER : eCNH INFO & LINKS -->
+<footer id="ecnh">
+  <div class="wrap">
+    <div class="shead" style="margin-bottom:20px"><div><div class="idx">09 / eCNH INFORMATION</div><h2>eCNH 信息与链接</h2><p>Offshore Chinese Yuan（eCNH）· Solana 链上资产 · 社区共建的离岸人民币结算层构想。</p></div></div>
+    <div class="ecnh-grid">
+      <div class="fbox">
+        <h3>资产信息与官方入口</h3><p class="sub">Contract Address（Solana）· 点击右侧可复制</p>
+        <div class="ca"><span class="lbl">CA</span><span class="mono" id="caText">7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5</span><button class="btn sm" id="caCopy" style="margin-left:auto;flex:none">复制</button></div>
+        <div class="links" id="primaryLinks"></div>
+      </div>
+      <div class="fbox">
+        <h3>流动池 / 行情 / 数据</h3><p class="sub">DEX 池、区块浏览器与第三方数据页</p>
+        <div class="links" id="marketLinks"></div>
+        <h3 style="margin-top:18px">社区与代码</h3><p class="sub">项目说明、发展方案与讨论</p>
+        <div class="links" id="communityLinks"></div>
+      </div>
+      <div class="fbox">
+        <h3>项目要点（据公开资料）</h3><p class="sub">Andromeda 机制 · AI 驱动 · 社区治理</p>
+        <div class="facts">
+          <div><b>定位</b><span>面向全球 DEX 与链上经济的离岸人民币结算层；东南亚跨境电商、中东合规桥接、欧洲链上支付与储蓄、非洲社区储备与汇款、创意经济版权结算。</span></div>
+          <div><b>锚定机制</b><span>Andromeda Standard：1 eCNH ≈ 1 CNH ≈ 0.1403 USDC，日/月允许 ±1–3% 波动；与 eaco、USDC、USDT、PYUSD、EURC 组池。</span></div>
+          <div><b>供应设计</b><span>总量约 100 万亿， decimals 4；年流通增量上限 0.03–3%，用于抑制通胀与通缩。</span></div>
+          <div><b>AI 驱动</b><span>每日通过全球 10 大开源 AI 公开免费 API 更新功能发展方案；每小时自动更新数据与方案。</span></div>
+          <div><b>治理</b><span>探索 eCNH 星际联盟治理小组与 DAO 社区自治机制。</span></div>
+          <div><b>链上现状</b><span>Solana；MyToken 快照显示持有人约 354、池流动性极低、24h 成交近零。请以区块浏览器实时数据为准。</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <b>风险与合规声明</b>：eCNH 是社区发起的链上资产，<b>不是</b>中国人民银行发行的数字人民币（e-CNY），<b>不是</b>经任何监管机构认可、有足额储备与审计披露的持牌稳定币；其锚定与稳定机制为项目方公开设想，不构成兑付承诺。链上流动性极低、价格波动与智能合约风险显著，储备、赎回与合规状态未经验证。<b>本专题不含中国大陆市场，也不向中国大陆居民提供任何交易、募集或投资引导</b>；页面内容为技术方案与公开资料整理，不构成投资、法律、税务或合规建议。落地前须按目标辖区（MAS / VARA / HKMA-SFC / FINMA / MiCA-CASP / FCA / SEC-CFTC 等）完成牌照、KYC/AML、数据跨境与稳定币发行规则的独立核查。
+    </div>
+    <div class="sources">
+      <b>数据口径与来源</b>：Henley &amp; Partners《Crypto Wealth Report / Crypto Adoption Index 2026》（36 国、6 维度、60 分制）；Multipolitan《Crypto Friendly Cities Index 2025/2026》；Bybit × DL Research《World Crypto Rankings 2025》（79 国、28 指标）；ESMA MiCA CASP 名录、MAS DPT 持牌名录、香港证监会 VATP 名单、Dubai VARA 公告；IBISWorld 2025 全球行业营收 Top 10（转引自自由财经 2025 报道）；Orb Markets 代币页、Solscan、Orca、MyToken Meme Terminal、GitHub eaco-group/eCNH-team 与 eCNH-group/eCNH、Bitcointalk 项目帖。行业规模为营收口径且行业间存在重叠，地区评分为指数得分而非监管评级。
+    </div>
+    <div class="foot-end"><span>eCNH AGENT SPECIAL · 全球落地专题 · 中国大陆除外</span><span>单文件离线可用 · 方案保存在本机 localStorage · 更新于 2026-12-19</span></div>
+  </div>
+</footer>
+
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer"><div class="dh"><h3 id="drawerTitle">详情</h3><button class="iconbtn" id="drawerClose">×</button></div><div class="db" id="drawerBody"></div></aside>
+<div id="toast"></div>
+
+<script src="ecnh-skills.js"></script>
+<script>
+/* ============ DATA ============ */
+const REGIONS=[
+ {r:1,id:'SG',name:'新加坡',city:'新加坡市',score:47.1,reg:'MAS · 支付服务法 DPT / DTSP',tax:'无资本利得税',lic:'38 家 DPT 持牌机构',edge:'稳定币发行框架、机构托管、跨境支付与 RWA 代币化',tags:['稳定币','资管','跨境支付','RWA'],ind:[2,3,8,9]},
+ {r:2,id:'AE',name:'阿联酋',city:'迪拜 / 阿布扎比',score:46.4,reg:'VARA · ADGM FSRA · DIFC DFSA',tax:'个人 0%，交易/质押/挖矿 0%',lic:'VARA 已发 50 张 VASP（39 家运营）',edge:'全球首个独立虚拟资产监管机构，代币化地产与黄金试点',tags:['VASP','代币化','0 税','做市'],ind:[2,4,6,7]},
+ {r:3,id:'HK',name:'中国香港',city:'香港',score:46.2,reg:'SFC VATP · HKMA《稳定币条例》(2025-08-01)',tax:'无资本利得税，基金/家办豁免',lic:'13 家持牌虚拟资产交易平台',edge:'法币稳定币发牌、全球订单簿共享、离岸人民币资金池最深',tags:['稳定币','离岸人民币','RWA','ETF'],ind:[0,2,3,8]},
+ {r:4,id:'US',name:'美国',city:'纽约 / 迈阿密',score:43.7,reg:'GENIUS Act · SEC/CFTC 数字商品指引',tax:'短期 0–37%，长期 0/15/20%',lic:'联邦稳定币框架 + ETF 市场',edge:'最深机构资本与 DeFi 流量，ETF 与托管生态成熟',tags:['机构资本','ETF','稳定币','DeFi'],ind:[0,3,8,9]},
+ {r:5,id:'CH',name:'瑞士',city:'苏黎世 / 楚格',score:43.4,reg:'FINMA · SRO (VQF/Polyreg)',tax:'私人资本利得 0%',lic:'FINMA 牌照 + Crypto Valley 生态',edge:'托管、合规架构与协议研究的制度性优势',tags:['托管','合规','DAO','资管'],ind:[0,3,9]},
+ {r:6,id:'MT',name:'马耳他',city:'瓦莱塔',score:42.9,reg:'MFSA VFA → MiCA CASP',tax:'非居籍优惠税制',lic:'MiCA 过渡至 2026-07-01',edge:'「区块链岛」，多家交易所欧洲总部与护照通行',tags:['MiCA','交易所','护照'],ind:[1,6,8]},
+ {r:7,id:'TH',name:'泰国',city:'曼谷',score:40.9,reg:'泰国 SEC 数字资产牌照',tax:'个案式税收优惠',lic:'持牌交易所与托管框架',edge:'城市指数全球前十，旅游支付与跨境电商高频场景',tags:['支付','电商','旅游'],ind:[1,5,6,9]},
+ {r:8,id:'UK',name:'英国',city:'伦敦',score:40.7,reg:'FCA 注册 · FSMA 数字资产规则',tax:'CGT 18%/24%，£3,000 免税额',lic:'FCA cryptoasset 注册册',edge:'机构资本、外汇与法律服务密度高，稳定币规则推进中',tags:['机构资本','外汇','合规'],ind:[0,3,9]},
+ {r:9,id:'CY',name:'塞浦路斯',city:'尼科西亚',score:39.8,reg:'CySEC · MiCA CASP',tax:'企业税 15%（2026）',lic:'25 张 CASP，多数通知 27 国护照',edge:'MiCA 护照型轻量化欧洲入口',tags:['MiCA','护照','轻牌照'],ind:[1,6,8]},
+ {r:10,id:'BS',name:'巴哈马',city:'拿骚',score:39.7,reg:'DARE Act 2024 · SCB',tax:'无个人所得税/资本利得税',lic:'DARE 数字资产与注册交易所框架',edge:'0 税 + 离岸结构，适合基金与财资主体',tags:['0 税','基金','离岸'],ind:[3,4,9]}
+];
+const INDUSTRIES=[
+ {r:1,id:'LH',name:'人寿与健康保险',en:'Life & Health Insurance',size:5.5319,ecnh:'保单现金流、年金给付与参数化理赔的即时结算',tags:['现金流','合规','长期资金'],kw:['保险','理赔','年金','风险']},
+ {r:2,id:'AS',name:'汽车销售（经销）',en:'Car Dealers & Auto Sales',size:4.3575,ecnh:'跨境车商 B2B 订金、尾款与分期款的可编程托管',tags:['B2B','托管','大额'],kw:['汽车','经销','贸易','结算']},
+ {r:3,id:'CRE',name:'商业不动产',en:'Commercial Real Estate',size:4.3298,ecnh:'份额化产权、租金分配与跨境并购款的链上交割',tags:['RWA','分配','交割'],kw:['不动产','RWA','租金','代币化']},
+ {r:4,id:'PF',name:'退休基金',en:'Pension Funds',size:4.2969,ecnh:'长期配置中的代币化资产与跨币种收益归集',tags:['资管','长期','储备'],kw:['基金','退休','储备','资管']},
+ {r:5,id:'OG',name:'油气勘探与开采',en:'Oil & Gas Exploration & Production',size:4.2338,ecnh:'大宗贸易信用证替代、分账与跨境供应商付款',tags:['大宗','贸易金融','分账'],kw:['油气','能源','大宗','贸易']},
+ {r:6,id:'AM',name:'汽车制造',en:'Automobile Manufacturing',size:2.8761,ecnh:'多级供应商发票、应收账款与产线采购对账',tags:['供应链','发票','对账'],kw:['制造','供应链','零部件','发票']},
+ {r:7,id:'GI',name:'直营一般保险',en:'Direct General Insurance',size:2.8585,ecnh:'参数化触发赔付、再保分保与佣金自动清分',tags:['理赔','分账','自动'],kw:['保险','理赔','再保','风险']},
+ {r:8,id:'AP',name:'汽车零部件制造',en:'Auto Parts & Components',size:2.7212,ecnh:'中小供应商跨境微付款与订单级条件支付',tags:['中小企业','微支付','条件支付'],kw:['制造','零部件','供应链','微支付']},
+ {r:9,id:'TEL',name:'无线电信运营商',en:'Wireless Telecom Carriers',size:2.0073,ecnh:'漫游清算、渠道佣金与订阅微扣费的 Agent 化',tags:['高频','清算','微扣费'],kw:['电信','订阅','清算','高频']},
+ {r:10,id:'ENG',name:'工程与技术服务',en:'Engineering & Technical Services',size:1.9844,ecnh:'跨境项目里程碑付款、服务费与知识产权结算',tags:['里程碑','服务费','版权'],kw:['工程','服务','里程碑','版权']}
+];
+const SKILLS=[
+ {id:'S1',code:'ecnh.fx.peg',name:'汇率锚定与偏离度',type:'数据',carrier:'HTTP API / 只读链上',io:'CNH/USD 汇率 + 池价 → 偏离度、波动带告警',effort:'低',bots:['B1','B4','B9'],desc:'计算 1 eCNH ≈ 1 CNH ≈ 0.1403 USDC 的锚定偏离，监控日/月 ±1–3% 波动带并输出告警等级。'},
+ {id:'S2',code:'ecnh.settle.escrow',name:'条件支付与托管',type:'合约',carrier:'Solana 程序 / 多签',io:'订单+条件哈希 → 释放/退款/争议状态',effort:'高',bots:['B2','B7','B8'],desc:'把订金、尾款、里程碑付款做成可验证的条件托管，支持多签与超时退款。'},
+ {id:'S3',code:'ecnh.kyc.geo',name:'辖区合规与地理围栏',type:'合规',carrier:'MCP 工具 / 规则引擎',io:'主体+辖区 → 牌照清单、禁入判定、留存字段',effort:'中',bots:['B2','B3','B5','B8'],desc:'内置 10 辖区监管映射（MAS/VARA/HKMA/FINMA/MiCA/FCA/SEC-CFTC 等），硬编码中国大陆除外围栏，输出可审计的合规清单。'},
+ {id:'S4',code:'ecnh.pool.amm',name:'AMM 池查询与做市参数',type:'数据',carrier:'Orca / Meteora 只读 API',io:'池地址 → 深度、价差、滑点、LP 建议',effort:'低',bots:['B1','B4','B9'],desc:'读取 eCNH-USDC、eCNH-PYUSD 等池的储备与报价，为机器人提供可成交规模上限与滑点保护。'},
+ {id:'S5',code:'ecnh.rwa.tokenize',name:'RWA 份额与收益分配',type:'合约',carrier:'Token-2022 / 分配程序',io:'资产+份额表 → 铸造、冻结、现金流分配',effort:'高',bots:['B5','B6'],desc:'面向不动产、基金份额与保险现金流的份额化、白名单与按比例自动分账。'},
+ {id:'S6',code:'ecnh.pay.invoice',name:'发票生成与对账',type:'应用',carrier:'HTTP API / Webhook',io:'订单/账单 → eCNH 收款单、二维码、对账回执',effort:'低',bots:['B2','B7','B8'],desc:'把传统发票映射为链上收款单，支持部分支付、批量对账与 ERP 导出。'},
+ {id:'S7',code:'ecnh.proof.reserve',name:'储备证明与增发校验',type:'审计',carrier:'链上只读 + Merkle 快照',io:'供应量/储备快照 → PoR 报告、增发上限校验',effort:'中',bots:['B9'],desc:'核验供应变化是否满足年增 0.03–3% 的公开设计，输出可公开验证的储备与流通快照。'},
+ {id:'S8',code:'ecnh.ai.intel',name:'多模型情报聚合',type:'AI',carrier:'开源模型免费 API / 定时任务',io:'监管+行情+代码源 → 每日发展方案与变更摘要',effort:'低',bots:['B3','B10'],desc:'对应项目「AI 驱动 / 每小时自动更新」设想：聚合多源公开数据，生成方案更新与差异说明。'},
+ {id:'S9',code:'ecnh.wallet.agent',name:'智能体钱包与微支付',type:'支付',carrier:'A2A / x402 风格 + 限额钱包',io:'Agent 身份+额度 → 授权、代付、扣费回执',effort:'中',bots:['B8','B10','B2'],desc:'为机器人本身开限额钱包，支持 Agent 间按次结算、按调用付费与自动记账。'},
+ {id:'S10',code:'ecnh.analytics.kpi',name:'KPI 看板与归因',type:'数据',carrier:'事件流 + 本地看板',io:'链上/业务事件 → 转化、成本、留存、结算量',effort:'低',bots:['B10','B3','B4'],desc:'把结算笔数、节省成本、偏离度与转化率回流为闭环指标，驱动下一轮矩阵评分修正。'}
+];
+const BOTS=[
+ {id:'B1',no:'01',name:'锚定哨兵',en:'Andromeda Peg Sentinel',cat:'infra',fast:true,desc:'7×24 监控 eCNH 与 CNH / USDC 的锚定偏离、池深度与成交异常，输出告警与稳定机制日报。',regs:[0,1,2,4],inds:[3,4],skills:['S1','S4','S8'],mvp:'一个只读看板 + 偏离度 Webhook 告警，不触碰资金',kpi:'偏离捕捉时延 < 60s；误报率 < 5%',cycle:'1–2 周'},
+ {id:'B2',no:'02',name:'跨境贸易结算',en:'TradeSettle Agent',cat:'settle',fast:true,desc:'面向汽车、零部件、油气与工程服务的 B2B 订金/尾款/里程碑结算，含托管与自动对账。',regs:[0,1,2,6],inds:[1,4,5,7,9],skills:['S2','S3','S6','S9'],mvp:'发票→eCNH 收款单→回执的闭环，条件托管先用多签模拟',kpi:'对账工时降 70%；结算 T+0 占比 > 60%',cycle:'2–6 周'},
+ {id:'B3',no:'03',name:'合规雷达',en:'RegRadar Agent',cat:'infra',fast:true,desc:'跟踪 10 辖区监管与牌照变化，自动把新规映射为机器人参数与禁入围栏。',regs:[0,1,2,3,4,5,7,8,9],inds:[0,3,6],skills:['S3','S8','S10'],mvp:'辖区规则库 + 每周差异摘要 + 地理围栏 API',kpi:'规则更新时延 < 24h；清单覆盖率 10/10',cycle:'1–2 周'},
+ {id:'B4',no:'04',name:'流动性与做市',en:'Liquidity Steward',cat:'infra',fast:false,desc:'维护 Orca / Meteora 上 eCNH-USDC、eCNH-PYUSD 池的报价、深度与滑点保护建议。',regs:[1,2,3,5],inds:[3,4],skills:['S1','S4','S10'],mvp:'只读做市建议器（先不自动下单），输出可成交规模上限',kpi:'滑点预警准确率；池深度日更 100%',cycle:'4–8 周'},
+ {id:'B5',no:'05',name:'RWA 代币化',en:'RWA Tokenizer',cat:'settle',fast:false,desc:'商业不动产、退休基金份额与保单现金流的份额化和分配，面向有牌照的沙盒场景。',regs:[0,1,2,3,4],inds:[2,3,0],skills:['S3','S5','S7'],mvp:'白名单份额登记 + 按比例分账的测试网演示',kpi:'分配误差 0；合规清单逐项签署',cycle:'8–12 周'},
+ {id:'B6',no:'06',name:'保险理赔与年金',en:'Claim & Annuity Agent',cat:'settle',fast:false,desc:'参数化触发的人寿/健康/一般险赔付与年金定时给付、再保分保清分。',regs:[2,3,4,7],inds:[0,6,3],skills:['S5','S2','S6','S10'],mvp:'定时给付任务 + 赔付回执，先在沙盒用模拟资金',kpi:'给付准时率 99.9%；分账对账零差异',cycle:'6–12 周'},
+ {id:'B7',no:'07',name:'供应链发票',en:'Invoice & AP Agent',cat:'settle',fast:true,desc:'汽车制造与零部件多级供应商的发票、应收与订单级条件支付，适配中小企业高频小额。',regs:[0,5,6,8],inds:[5,7,1],skills:['S6','S2','S9'],mvp:'批量发票导入 → 收款单 → ERP 对账文件',kpi:'单笔处理成本 < 传统电汇 10%',cycle:'2–4 周'},
+ {id:'B8',no:'08',name:'商户收单与微支付',en:'PayBot / Merchant Agent',cat:'settle',fast:true,desc:'电信订阅、漫游清算、渠道佣金与跨境电商收款，支持 IM 机器人与嵌入式 Widget。',regs:[1,2,6,9],inds:[8,1,9],skills:['S9','S6','S3'],mvp:'Telegram / Discord 收单机器人 + 收款二维码',kpi:'首笔收款时间 < 10min；成功率 > 98%',cycle:'1–3 周'},
+ {id:'B9',no:'09',name:'财资与储备证明',en:'Treasury PoR Agent',cat:'infra',fast:false,desc:'储备快照、增发上限校验与多辖区财资归集，把「可验证」做成对外披露能力。',regs:[0,3,4,9],inds:[3,2,0],skills:['S7','S1','S4'],mvp:'每日 PoR 快照页 + 供应变化校验告警',kpi:'快照可复现率 100%；异常 0 漏报',cycle:'4–8 周'},
+ {id:'B10',no:'10',name:'AI 情报与生态更新',en:'Eco Intel Agent',cat:'infra',fast:true,desc:'按项目「AI 驱动 / 每小时自动更新」设想，聚合多源公开数据生成 eCNH 功能发展方案与差异摘要。',regs:[0,1,2,3],inds:[2,9,8],skills:['S8','S10','S9'],mvp:'定时任务 + 每日方案摘要 + 版本化归档',kpi:'日更成功率 > 99%；引用可溯源 100%',cycle:'1–2 周'}
+];
+const METHODS=[
+ {n:'M1',name:'技能先行（Skill-first）',desc:'先把 10 个技能做成 HTTP API / MCP 工具，全部只读、不碰资金、不需要牌照，机器人只是技能的编排层。',cycle:'0–2 周',effort:'低',out:'可被调用的能力目录',tag:'最快',steps:['封装 ecnh.fx.peg / pool.amm / kyc.geo','统一入参出参与错误码','发布工具清单与调用示例']},
+ {n:'M2',name:'Bot-as-a-Service',desc:'在 Telegram、Discord、企业 IM 上开机器人，用自然语言触发技能，最快拿到真实用户与反馈。',cycle:'1–3 周',effort:'低',out:'可演示、可获客的应用',tag:'最快',steps:['接入 IM 平台与命令集','命令映射到技能','加限额与人工确认']},
+ {n:'M3',name:'SDK / Widget 嵌入式收单',desc:'把收款单、二维码与对账做成几行代码可嵌入的组件，交给电商、电信与服务商接入。',cycle:'2–6 周',effort:'中',out:'可分发的产品化组件',tag:'产品化',steps:['Web Component + REST','商户后台与密钥','Webhook 对账回调']},
+ {n:'M4',name:'Agent-to-Agent 微支付',desc:'机器人之间按调用付费（x402 / A2A 风格），让技能本身产生结算流，形成机器经济闭环。',cycle:'4–8 周',effort:'中',out:'按次结算的能力市场',tag:'闭环',steps:['限额智能体钱包','按调用授权与代付','扣费回执与记账归因']},
+ {n:'M5',name:'DEX 池与做市集成',desc:'对接 Orca / Meteora 现有 eCNH 池，做报价、深度与滑点保护，先建议后自动。',cycle:'4–8 周',effort:'中',out:'有真实流动性的报价层',tag:'流动性',steps:['只读池数据接入','可成交规模与滑点模型','模拟盘验证后再自动']},
+ {n:'M6',name:'RWA / 贸易金融沙盒',desc:'在港、新、迪拜的持牌沙盒内，把托管、份额化与里程碑付款跑通，再复制到其他辖区。',cycle:'8–12 周',effort:'高',out:'可审计的合规试点',tag:'合规',steps:['选定持牌合作方','合约审计与法律意见','限定额度内小额试点']},
+ {n:'M7',name:'白标 SaaS 多租户',desc:'把「辖区规则 + 行业模板 + 机器人 + 技能」做成多租户配置，一次开发多处复制。',cycle:'6–12 周',effort:'高',out:'可规模化的商业载体',tag:'规模化',steps:['租户与规则隔离','行业模板市场','计量计费与 SLA']},
+ {n:'M8',name:'开源共建与 DAO 赏金',desc:'对应项目社区治理设想：开源技能、公开方案、用赏金驱动 10 枢纽本地化适配。',cycle:'持续',effort:'低',out:'生态与本地化覆盖',tag:'生态',steps:['开源技能仓库与文档','按辖区设本地化赏金','DAO 公示与版本归档']}
+];
+const ROAD=[
+ {ph:'PHASE 01 · 0–2 周',h4:'能用：零牌照、零资金风险',li:['<b>M1 技能先行</b>：先上 S1/S3/S4/S6/S8/S10 六个只读技能','<b>M2 机器人</b>：B1 锚定哨兵、B3 合规雷达、B10 情报更新上线','<b>交付物</b>：机会矩阵 + 方案生成器 + 每日情报摘要','<b>验收</b>：技能可调用、数据可溯源、围栏（中国大陆除外）生效']},
+ {ph:'PHASE 02 · 2–6 周',h4:'好用：拿到首笔真实结算',li:['<b>M3 / M2</b>：B8 收单、B7 发票、B2 贸易结算试点','<b>组合</b>：新加坡 × 汽车经销 / 香港 × 商业不动产 / 迪拜 × 油气','<b>交付物</b>：收款单→链上回执→ERP 对账全链路','<b>验收</b>：首笔真实交易、结算 T+0、对账零差异']},
+ {ph:'PHASE 03 · 6–12 周',h4:'可复制：合规与规模',li:['<b>M4 / M5 / M6</b>：Agent 微支付、池集成、沙盒 RWA','<b>M7 / M8</b>：白标多租户 + 开源赏金本地化','<b>交付物</b>：10 辖区规则包、行业模板、PoR 披露页','<b>验收</b>：KPI 回流修正矩阵，形成第二步闭环']}
+];
+const LOOP=[
+ {n:'01',h:'发现 Discover',p:'10 枢纽 × 10 行业生成 100 个机会组合，按友好度、体量与监管适配打分。',act:'读取指数、牌照名录与行业营收数据，计算匹配分，标出每行最优组合。',out:'机会矩阵与优先级清单'},
+ {n:'02',h:'编排 Compose',p:'按组合挑选机器人与技能，明确谁调用谁、谁是只读、谁碰资金。',act:'方案生成器绑定辖区、行业、最多 3 个机器人与 5 个技能。',out:'能力依赖图与 MVP 定义'},
+ {n:'03',h:'校验 Validate',p:'合规先行：地理围栏、牌照清单、KYC/AML 与数据跨境逐项过。',act:'ecnh.kyc.geo 输出禁入判定与所需牌照；中国大陆除外为硬约束。',out:'可审计的合规清单'},
+ {n:'04',h:'部署 Deploy',p:'按落地方式与周期拆步骤，先只读、后建议、最后才自动执行。',act:'选择 M1–M8 之一，生成实施步骤、技术栈与预算区间。',out:'可执行方案与验收标准'},
+ {n:'05',h:'结算 Settle',p:'eCNH 作为结算层：收款单、条件托管、分账与回执统一上链。',act:'ecnh.pay.invoice → settle.escrow → wallet.agent 完成按次/按单结算。',out:'链上交易哈希与对账回执'},
+ {n:'06',h:'度量 Measure',p:'把结算笔数、成本、偏离度与转化率变成可比较的 KPI。',act:'ecnh.analytics.kpi 汇总链上事件与业务事件，输出归因报告。',out:'KPI 看板与成本基线'},
+ {n:'07',h:'回流 Iterate',p:'真实数据回流第一步，修正矩阵评分、技能参数与辖区优先级。',act:'ecnh.ai.intel 每日/每小时更新方案，版本化归档并触发下一轮组合。',out:'新一版矩阵与方案（回到 01）'}
+];
+const LINKS={
+ primary:[
+  {t:'Orb Markets · eCNH 市场与流动性',u:'https://orbmarkets.io/token/7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5',i:'OR',d:'本专题指定入口'},
+  {t:'Solscan · eCNH 区块浏览器',u:'https://solscan.io/token/7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5',i:'SC',d:'链上实时数据'},
+  {t:'GitHub · eaco-group/eCNH-team',u:'https://github.com/eaco-group/eCNH-team',i:'GH',d:'中文项目说明与方案'},
+  {t:'GitHub · eCNH-group/eCNH',u:'https://github.com/eCNH-group/eCNH',i:'GH',d:'项目仓库'}
+ ],
+ market:[
+  {t:'Orca · eCNH / USDC 流动池',u:'https://www.orca.so/pools/BHf1yCvj6qh2E1y2JLrjesP7RRC8XjBN3FyHeq45LnBZ',i:'LP'},
+  {t:'Orca · eCNH / PYUSD 流动池',u:'https://www.orca.so/pools/4RdJnPy3nb821SqZdJZmvD4aixCVsjzcbhiLL32iTuRS',i:'LP'},
+  {t:'MyToken · eCNH 代币分析',u:'https://meme.mytokencap.com/zh-TW/sol/token/7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5',i:'MT'}
+ ],
+ community:[
+  {t:'Bitcointalk · 全球结算网络公告',u:'https://bitcointalk.org/index.php?topic=5562713.0',i:'BT'},
+  {t:'新加坡 · Henley/城市指数报道（商务部）',u:'https://sg.mofcom.gov.cn/jmdt/art/2026/art_5f52597d09e8437f9b58d843aae7c404.html',i:'RF'},
+  {t:'香港证监会 · 持牌 VATP 名单',u:'https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms',i:'RF'},
+  {t:'技能运行时源码 · ecnh-skills.js（本地）',u:'ecnh-skills.js',i:'JS',d:'10 技能可运行代码'},
+  {t:'技能实验室 · 运行与闭环执行器（本地）',u:'skills-lab.html',i:'LAB',d:'运行技能'}
+ ]
+};
+
+/* ============ STATE ============ */
+/* 索引口径：REGIONS[].ind、BOTS[].regs/inds 均为 0-based 数组下标；
+   REGIONS.r / INDUSTRIES.r 为 1-based 排名，比较时统一用 r-1。 */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const state={region:'SG',ind:'AS',bots:[],skills:[],method:'M1',cycle:6,plan:null,saved:JSON.parse(localStorage.getItem('ecnh_agent_plans')||'[]'),loop:0,botfilter:'all'};
+const R=id=>REGIONS.find(x=>x.id===id), I=id=>INDUSTRIES.find(x=>x.id===id), B=id=>BOTS.find(x=>x.id===id), S=id=>SKILLS.find(x=>x.id===id), M=id=>METHODS.find(x=>x.n===id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function fit(reg,ind){
+  let v=42+(reg.score-38)*1.05+(ind.size-1.9)*2.4;
+  if(reg.ind.includes(ind.r-1))v+=19;
+  reg.tags.forEach(t=>{if(ind.tags.some(x=>x.includes(t.slice(0,2)))||t.includes(ind.name.slice(0,2)))v+=2});
+  if(['稳定币','RWA','代币化','合规','资管'].some(t=>reg.tags.includes(t))&&['RWA','分配','资管','长期','储备'].some(t=>ind.tags.includes(t)))v+=5;
+  return Math.max(40,Math.min(98,Math.round(v)));
+}
+function cellColor(v){const a=.06+(v-40)/58*.56;return `background:rgba(233,180,92,${a.toFixed(3)});color:${v>76?'#1a1204':v>62?'var(--gold2)':'var(--muted)'}`}
+function recBots(reg,ind){
+  const scored=BOTS.map(b=>{
+    let s=0;
+    if(b.regs.includes(reg.r-1))s+=26;
+    if(b.inds.includes(ind.r-1))s+=44;
+    ind.kw.forEach(k=>{if((b.name+b.desc+b.mvp).includes(k))s+=6});
+    if(b.fast)s+=2;
+    return {b,s};
+  });
+  return scored.sort((x,y)=>y.s-x.s).slice(0,2).map(x=>x.b);
+}
+function recSkills(bots){
+  const ids=[...new Set(bots.flatMap(b=>b.skills))];
+  return ids.slice(0,4).map(S);
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2400)}
+
+/* ============ RENDER ============ */
+function renderMatrix(){
+  const heads=INDUSTRIES.map(i=>`<th>${i.r}. ${i.name}<br><span style="color:var(--faint);font-weight:500">${i.size}T</span></th>`).join('');
+  let body='';
+  REGIONS.forEach(reg=>{
+    const scores=INDUSTRIES.map(i=>fit(reg,i)), best=Math.max(...scores);
+    body+=`<tr><th>${reg.r}. ${reg.name}<small>${reg.city} · ${reg.score} 分</small></th>`+
+      scores.map((v,j)=>`<td><div class="mcell ${v===best?'best':''}" style="${cellColor(v)}" data-reg="${reg.id}" data-ind="${INDUSTRIES[j].id}" title="${reg.name} × ${INDUSTRIES[j].name} · 匹配 ${v}">${v}</div></td>`).join('')+'</tr>';
+  });
+  $('#mxTable').innerHTML=`<thead><tr><th>枢纽 / 行业 →</th>${heads}</tr></thead><tbody>${body}</tbody>`;
+}
+function renderRegions(q=''){
+  const list=REGIONS.filter(r=>(r.name+r.city+r.reg+r.tags.join('')).toLowerCase().includes(q.toLowerCase()));
+  $('#regionGrid').innerHTML=list.length?list.map(r=>`<div class="card"><div class="rank">${String(r.r).padStart(2,'0')}</div><div class="no">${r.id} · ${r.city}</div><h3>${r.name}</h3><div class="en">Henley 2026 · ${r.score} / 60</div><p>${r.edge}</p>
+   <div class="kv"><span class="k">监管</span><span class="v">${r.reg}</span></div><div class="kv"><span class="k">税负</span><span class="v">${r.tax}</span></div><div class="kv"><span class="k">持牌生态</span><span class="v">${r.lic}</span></div>
+   <div class="tags">${r.tags.map(t=>`<span class="t g">${t}</span>`).join('')}</div></div>`).join(''):'<div class="card">没有匹配的辖区</div>';
+}
+function renderIndustries(){
+  $('#indBars').innerHTML='<h3 style="margin:0 0 16px;font-size:16px">全球营收规模对比（万亿美元，IBISWorld 2025 预估）</h3>'+
+    INDUSTRIES.map(i=>`<div class="barrow"><div class="nm">${i.r}. ${i.name}</div><div class="track"><div class="fill" style="width:${(i.size/5.5319*100).toFixed(1)}%"></div></div><div class="val num">${i.size.toFixed(4)} T</div></div>`).join('')+
+    '<p style="font-size:11.5px;color:var(--faint);margin:12px 0 0">口径提示：以上为全球营收口径，行业之间存在包含与交叉（如汽车经销与汽车制造、保险与退休基金），不可相加；不与增加值、市值或资产存量比较。</p>';
+  $('#indGrid').innerHTML=INDUSTRIES.map(i=>`<div class="card" style="cursor:pointer" data-indcard="${i.id}"><div class="rank">${String(i.r).padStart(2,'0')}</div><div class="no">${i.id} · ${i.size.toFixed(4)} 万亿美元</div><h3>${i.name}</h3><div class="en">${i.en}</div><p>eCNH 切入点：${i.ecnh}</p><div class="tags">${i.tags.map(t=>`<span class="t c">${t}</span>`).join('')}</div></div>`).join('');
+}
+function renderBots(){
+  let list=BOTS;
+  if(state.botfilter==='fast')list=BOTS.filter(b=>b.fast);
+  if(state.botfilter==='settle')list=BOTS.filter(b=>b.cat==='settle');
+  if(state.botfilter==='infra')list=BOTS.filter(b=>b.cat==='infra');
+  $('#botGrid').innerHTML=list.map(b=>`<div class="card" style="cursor:pointer" data-bot="${b.id}"><div class="rank">${b.no}</div><div class="no">${b.id} · ${b.cycle}</div><h3>${b.name}</h3><div class="en">${b.en}</div><p>${b.desc}</p>
+   <div class="kv"><span class="k">MVP</span><span class="v">${b.mvp.slice(0,26)}…</span></div><div class="kv"><span class="k">技能依赖</span><span class="v mono" style="font-size:10.5px">${b.skills.join(' · ')}</span></div>
+   <div class="tags">${b.fast?'<span class="t g">最快落地</span>':''}<span class="t ${b.cat==='settle'?'v':'c'}">${b.cat==='settle'?'结算类':'基础设施类'}</span></div></div>`).join('');
+}
+function renderSkills(){
+  $('#skillGrid').innerHTML=SKILLS.map(s=>`<div class="card" style="cursor:pointer" data-skill="${s.id}"><div class="rank">${s.id.slice(1)}</div><div class="no">${s.type} · ${s.carrier}</div><h3 style="font-size:14.5px" class="mono">${s.code}</h3><div class="en">${s.name}</div><p>${s.desc}</p>
+   <div class="kv"><span class="k">I / O</span><span class="v" style="font-size:11px">${s.io}</span></div><div class="kv"><span class="k">被调用</span><span class="v mono" style="font-size:10.5px">${s.bots.join(' · ')}</span></div>
+   <div class="tags"><span class="t g">可运行 · 运行时 v1.0</span><span class="t ${s.effort==='低'?'g':s.effort==='中'?'c':'v'}">实现难度 ${s.effort}</span></div></div>`).join('');
+}
+function renderMethods(){
+  $('#methodGrid').innerHTML=METHODS.map(m=>`<div class="method"><div class="top"><div class="n">${m.n.slice(1)}</div><h3>${m.name}</h3></div><p>${m.desc}</p><div class="meta"><span class="t g">${m.tag}</span><span class="t">${m.cycle}</span><span class="t">投入 ${m.effort}</span></div><div style="font-size:11.5px;color:var(--faint);border-top:1px dashed var(--line);padding-top:9px">产出：${m.out}</div></div>`).join('');
+  $('#road').innerHTML=ROAD.map(p=>`<div class="phase"><div class="ph">${p.ph}</div><h4>${p.h4}</h4><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+function renderLoop(){
+  $('#loopGrid').innerHTML=LOOP.map((l,i)=>`<div class="lstep ${i===state.loop?'on':''}" data-loop="${i}"><div class="sn">STEP ${l.n}</div><h4>${l.h}</h4><p>${l.p}</p></div>`).join('');
+  const l=LOOP[state.loop];
+  $('#loopDetail').innerHTML=`<div><div class="lbl">STEP ${l.n} · 动作</div><h4>${l.h}</h4><p>${l.act}</p><p style="color:var(--cyan)">输出：${l.out}</p></div><div><div class="lbl">闭环说明</div><p>${l.p}</p><p style="font-size:12px;color:var(--faint)">七步首尾相接：STEP 07 的回流数据重新计算 STEP 01 的矩阵评分，矩阵、技能参数与辖区优先级由此持续被真实链上与业务数据修正。</p></div>`;
+}
+function renderLinks(){
+  const html=a=>a.map(x=>`<a href="${x.u}" target="_blank" rel="noopener noreferrer"><span class="ic">${x.i}</span><span>${x.t}${x.d?`<span style="color:var(--faint);font-size:11px"> · ${x.d}</span>`:''}</span><span class="ar">↗</span></a>`).join('');
+  $('#primaryLinks').innerHTML=html(LINKS.primary);$('#marketLinks').innerHTML=html(LINKS.market);$('#communityLinks').innerHTML=html(LINKS.community);
+}
+function renderBuilder(){
+  $('#selRegion').innerHTML=REGIONS.map(r=>`<option value="${r.id}">${r.r}. ${r.name} · ${r.city}（${r.score}）</option>`).join('');
+  $('#selInd').innerHTML=INDUSTRIES.map(i=>`<option value="${i.id}">${i.r}. ${i.name}（${i.size}T）</option>`).join('');
+  $('#selMethod').innerHTML=METHODS.map(m=>`<option value="${m.n}">${m.n} · ${m.name}</option>`).join('');
+  $('#pickBots').innerHTML=BOTS.map(b=>`<button data-pb="${b.id}">${b.no} ${b.name}</button>`).join('');
+  $('#pickSkills').innerHTML=SKILLS.map(s=>`<button data-ps="${s.id}">${s.id} ${s.code.split('.')[1]}</button>`).join('');
+  syncBuilder();
+}
+function syncBuilder(){
+  $('#selRegion').value=state.region;$('#selInd').value=state.ind;$('#selMethod').value=state.method;$('#selCycle').value=state.cycle;
+  $$('[data-pb]').forEach(b=>b.classList.toggle('on',state.bots.includes(b.dataset.pb)));
+  $$('[data-ps]').forEach(b=>b.classList.toggle('on',state.skills.includes(b.dataset.ps)));
+  $('#botCount').textContent=`${state.bots.length} / 3`;$('#skillCount').textContent=`${state.skills.length} / 5`;
+}
+function renderSaved(){
+  $('#savedCount').textContent=`${state.saved.length} 个方案`;
+  $('#savedList').innerHTML=state.saved.length?state.saved.slice().reverse().map(p=>`<div class="item"><span class="mono" style="color:var(--gold);font-size:11px">${p.id}</span><span class="nm">${esc(p.title)}</span><span class="dt">${p.date}</span><button class="btn sm" data-load="${p.id}">载入</button><button class="btn sm ghost" data-del="${p.id}">删除</button></div>`).join(''):'<div style="font-size:12px;color:var(--faint);padding:8px 0">还没有保存的方案。生成方案后点击「存入方案库」即可留在本机。</div>';
+}
+
+/* ============ PLAN ============ */
+function planData(){
+  const reg=R(state.region),ind=I(state.ind),m=M(state.method),cyc=+$('#selCycle').value;
+  const bots=state.bots.length?state.bots.map(B).filter(Boolean):recBots(reg,ind);
+  const skills=state.skills.length?state.skills.map(S).filter(Boolean):recSkills(bots);
+  const f=fit(reg,ind), title=`${reg.name} × ${ind.name} · ${bots[0].name} 落地方案`;
+  const stack=[...new Set(['只读数据层',...skills.map(s=>s.carrier),'MCP / HTTP 工具层',m.n+' 交付载体'])];
+  const steps=[
+   `<b>第 1 周｜合规与只读底座</b>：以 ${reg.reg} 为监管基线运行 ecnh.kyc.geo，确认「中国大陆除外」围栏与所需牌照；接入 ${skills[0].code} 等只读技能，建立数据可溯源清单。`,
+   `<b>第 ${cyc<=2?2:2}–${cyc<=2?2:4} 周｜最小可用产品</b>：交付「${bots[0].mvp}」，用 ${m.name} 方式发布；${bots.slice(1).map(b=>'并联 '+b.name).join('、')||'暂不并联其他机器人'}。资金操作保持在多签/模拟盘。`,
+   `<b>第 ${cyc<=2?2:5}–${cyc} 周｜结算与对账闭环</b>：收款单 → 条件托管/限额钱包 → 链上回执 → ERP 对账；接入 ecnh.fx.peg 与 pool.amm 的滑点保护，写入偏离度告警。`,
+   `<b>第 ${cyc} 周｜度量与回流</b>：以 ecnh.analytics.kpi 汇总事件，产出 ${bots[0].kpi}，并用 ecnh.ai.intel 生成下一版方案，回流机会矩阵修正匹配分（当前 ${f}）。`
+  ];
+  const compliance=[
+   `${reg.reg} 下的业务定性：是否触发发牌 / 注册 / 沙盒要求（${reg.lic}）`,
+   `KYC / AML / 制裁名单筛查、旅行规则（Travel Rule）与数据跨境留存`,
+   `稳定币与支付规则：${['SG','HK','US','UK'].includes(reg.id)?'该辖区有明确稳定币或支付监管框架，需单独法律意见':'按 MiCA / 本地数字资产规则逐项核对'}`,
+   `硬约束：不面向中国大陆市场、不向中国大陆居民提供交易或募集引导`,
+   `eCNH 自身：无持牌储备与审计确认，须以只读/模拟/小额限额方式控制风险`,
+   `税务：${reg.tax}；结算产生的收入与代扣代缴按本地规则处理`
+  ];
+  const kpis=[{n:cyc+' 周',l:'交付周期'},{n:'T+0',l:'目标结算时效'},{n:f,l:'机会匹配分'},{n:bots.length,l:'启用机器人'},{n:skills.length,l:'挂载技能'},{n:ind.size.toFixed(2)+'T',l:'目标行业规模(USD)'}];
+  return {reg,ind,m,cyc,bots,skills,f,title,stack,steps,compliance,kpis};
+}
+function planHTML(d){
+  return `<div class="pblock"><h4>价值主张</h4><p>在 <b>${d.reg.name}（${d.reg.city}）</b> 的 ${d.reg.reg} 框架下，切入 <b>${d.ind.name}</b>（全球营收 ${d.ind.size.toFixed(4)} 万亿美元）：${d.ind.ecnh}。以 ${d.m.name} 方式交付，${d.cyc} 周内形成从编排、校验到 eCNH 结算回流的完整闭环。</p><p style="color:var(--faint);font-size:12px">机会匹配分 ${d.f} / 98 · 辖区指数 ${d.reg.score}/60 · 方式投入 ${d.m.effort} · 常规周期 ${d.m.cycle}</p></div>
+  <div class="pblock"><h4>启用机器人与技能</h4>${d.bots.map(b=>`<div class="mini"><b>${b.no} ${b.name} <span style="color:var(--cyan);font-size:11px">${b.cycle}</span></b><span>${b.desc}</span></div>`).join('')}<div style="margin-top:10px" class="tags">${d.skills.map(s=>`<span class="t g mono">${s.code}</span>`).join('')}</div></div>
+  <div class="pblock"><h4>实施步骤</h4><ol>${d.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+  <div class="pblock"><h4>合规清单（上线前逐项签署）</h4><ul>${d.compliance.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+  <div class="pblock"><h4>eCNH 结算流</h4><div class="flowline">${['收款单 invoice','条件托管 escrow','限额钱包 wallet','链上结算 eCNH','对账回执','KPI 回流'].map((x,i)=>`${i?'<span class="arw">→</span>':''}<span class="node">${x}</span>`).join('')}</div><p style="margin-top:10px;font-size:12px">技术栈：${d.stack.join(' / ')}。合约地址与流动池见页面底部 eCNH 信息与链接。</p></div>
+  <div class="pblock"><h4>验收 KPI</h4><div class="kpigrid">${d.kpis.map(k=>`<div class="kpi"><div class="n num">${k.n}</div><div class="l">${k.l}</div></div>`).join('')}</div><p style="margin-top:10px;font-size:12px">首要验收口径：${d.bots[0].kpi}。风险边界：中国大陆除外；eCNH 非持牌稳定币，先只读、后建议、最后才自动执行。</p></div>${runtimeBlock()}`;
+}
+function loopSnapshot(){try{return JSON.parse(localStorage.getItem('ecnh_agent_loop')||'null')}catch(e){return null}}
+function runtimeBlock(){
+  const c=loopSnapshot();if(!c)return '';
+  const d=c.matrixDelta||{},n=c.nextPlan||{};
+  return `<div class="pblock"><h4>技能运行时回流 · STEP 06 / 07</h4><div class="mini"><b>真实执行结果 ${c.passed||0}/${c.total||7} 步通过 <span style="color:var(--cyan);font-size:11px">${esc((c.ts||'').slice(0,19).replace('T',' '))}</span></b><span>结算量 ${esc(c.volume||0)} · 结算笔数 ${esc(c.settlementCount||0)} · 下一版 ${esc(n.version||'—')}</span></div><p>${esc(d.note||'矩阵回流已完成')}；重点组合 <b>${esc(n.focus||'—')}</b>，建议调整 <b>${esc(n.adjustment||'+0')}</b>。该结果由 10 技能运行时真实调用产生，可在<a href="skills-lab.html?loop=1" style="color:var(--gold)">技能实验室重跑闭环</a>。</p></div>`;
+}
+function refreshLoopChip(){
+  const c=loopSnapshot(),el=$('#loopRuntime');if(!el)return;
+  if(c){el.textContent=`运行时回流 ${c.passed}/${c.total} · ${(c.matrixDelta||{}).suggestedScoreAdjustment||'+0'} 修正`;el.classList.add('on')}
+  else{el.textContent='等待运行时数据';el.classList.remove('on')}
+}
+function planText(d){
+  const q=(s)=>s.replace(/<[^>]+>/g,'');
+  return `# ${d.title}\n\n生成时间：${new Date().toLocaleString('zh-CN')} · eCNH Agent 专题方案生成器\n\n## 组合\n- 辖区：${d.reg.name}（${d.reg.city}）｜Henley 2026：${d.reg.score}/60｜监管：${d.reg.reg}｜税负：${d.reg.tax}\n- 行业：${d.ind.name}（${d.ind.en}）｜全球营收 ${d.ind.size.toFixed(4)} 万亿美元｜切入点：${d.ind.ecnh}\n- 落地方式：${d.m.n} ${d.m.name}（${d.m.cycle}）｜交付周期：${d.cyc} 周｜机会匹配分：${d.f}/98\n\n## 价值主张\n在 ${d.reg.name} 的监管框架下切入 ${d.ind.name}，${d.ind.ecnh}；以 ${d.m.name} 交付，${d.cyc} 周内形成从编排、校验到 eCNH 结算回流的闭环。\n\n## 机器人\n${d.bots.map(b=>`- ${b.no} ${b.name} (${b.en})｜MVP：${b.mvp}｜KPI：${b.kpi}｜周期：${b.cycle}`).join('\n')}\n\n## 技能\n${d.skills.map(s=>`- ${s.code}｜${s.name}｜${s.carrier}｜${s.io}`).join('\n')}\n\n## 实施步骤\n${d.steps.map((s,i)=>`${i+1}. ${q(s)}`).join('\n')}\n\n## 合规清单\n${d.compliance.map((c,i)=>`- [ ] ${i+1}. ${c}`).join('\n')}\n\n## eCNH 结算流\n收款单 invoice → 条件托管 escrow → 限额钱包 wallet → 链上结算 eCNH → 对账回执 → KPI 回流 → 矩阵修正\n\n技术栈：${d.stack.join(' / ')}\n\n## 验收 KPI\n${d.kpis.map(k=>`- ${k.l}：${k.n}`).join('\n')}\n首要验收口径：${d.bots[0].kpi}\n\n---\n范围：中国大陆除外。eCNH 不是数字人民币 e-CNY，也不是受监管的持牌稳定币；本方案为技术设计，不构成投资、法律或税务建议。\n`;
+}
+function generate(){
+  state.plan=planData();
+  $('#planTitle').textContent=state.plan.title;$('#planFit').textContent=`匹配分 ${state.plan.f} / 98`;
+  $('#planBody').innerHTML=planHTML(state.plan);
+  toast('方案已生成');
+}
+function download(name,text,type){
+  const b=new Blob([text],{type:type||'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
+}
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>toast('已复制到剪贴板')).catch(()=>fb())}else fb();
+  function fb(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('已复制到剪贴板')}catch(e){toast('复制失败，请手动选择')}a.remove()}
+}
+
+/* ============ DRAWER ============ */
+function openDrawer(title,html){$('#drawerTitle').textContent=title;$('#drawerBody').innerHTML=html;$('#mask').classList.add('on');$('#drawer').classList.add('on')}
+function closeDrawer(){$('#mask').classList.remove('on');$('#drawer').classList.remove('on')}
+function comboDrawer(rid,iid){
+  const reg=R(rid),ind=I(iid),f=fit(reg,ind),bots=recBots(reg,ind),skills=recSkills(bots);
+  openDrawer(`${reg.name} × ${ind.name}`,`
+   <h4>组合匹配 · ${f} / 98</h4><p>${reg.city}｜Henley 2026 ${reg.score}/60｜${reg.reg}｜${reg.tax}。${ind.name} 全球营收 ${ind.size.toFixed(4)} 万亿美元（${ind.en}）。</p>
+   <div class="mini"><b>为什么可行</b><span>${reg.edge}；${ind.ecnh}。</span></div>
+   <h4>推荐机器人</h4>${bots.map(b=>`<div class="mini"><b>${b.no} ${b.name} <span style="color:var(--cyan);font-size:11px">${b.cycle}</span></b><span>${b.desc}<br>MVP：${b.mvp}<br>KPI：${b.kpi}</span></div>`).join('')}
+   <h4>推荐技能</h4>${skills.map(s=>`<div class="mini"><b class="mono" style="font-size:12.5px">${s.code}</b><span>${s.name} · ${s.carrier} · 实现难度 ${s.effort}</span></div>`).join('')}
+   <h4>一句话 MVP</h4><p>${bots[0].mvp}。先只读、后建议、最后才自动执行；合规以 ${reg.reg} 为基线，中国大陆除外为硬约束。</p>
+   <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap"><button class="btn primary" id="drawerToBuilder">用此组合生成方案 →</button><button class="btn" id="drawerToBots">查看全部机器人</button></div>`);
+  $('#drawerToBuilder').onclick=()=>{state.region=rid;state.ind=iid;state.bots=bots.map(b=>b.id);state.skills=skills.map(s=>s.id);state.method='M1';syncBuilder();generate();closeDrawer();document.getElementById('builder').scrollIntoView({behavior:'smooth'})};
+  $('#drawerToBots').onclick=()=>{closeDrawer();document.getElementById('bots').scrollIntoView({behavior:'smooth'})};
+}
+function botDrawer(id){
+  const b=B(id);
+  openDrawer(`${b.no} ${b.name}`,`<h4>${b.en}</h4><p>${b.desc}</p>
+   <h4>MVP 定义</h4><div class="mini"><b>${b.mvp}</b><span>验收：${b.kpi}｜周期：${b.cycle}｜${b.fast?'最快落地批次':'需合规与流动性前置'}</span></div>
+   <h4>技能依赖</h4>${b.skills.map(s=>{const x=S(s);return `<div class="mini"><b class="mono" style="font-size:12.5px">${x.code}</b><span>${x.name} · ${x.io}</span></div>`}).join('')}
+   <h4>目标辖区</h4><p>${b.regs.map(i=>REGIONS[i].name).join('、')}</p><h4>目标行业</h4><p>${b.inds.map(i=>INDUSTRIES[i].name).join('、')}</p>
+   <div style="margin-top:20px"><button class="btn primary" id="dUseBot">把该机器人加入生成器 →</button></div>`);
+  $('#dUseBot').onclick=()=>{if(!state.bots.includes(id)){if(state.bots.length>=3)state.bots.shift();state.bots.push(id)}b.skills.forEach(s=>{if(!state.skills.includes(s)&&state.skills.length<5)state.skills.push(s)});syncBuilder();closeDrawer();document.getElementById('builder').scrollIntoView({behavior:'smooth'});toast('已加入 '+b.name)};
+}
+function skillDrawer(id){
+  const s=S(id),users=s.bots.map(B);
+  const rt=window.ECNH?{schema:ECNH.schema(s.code),demo:ECNH.demo(s.code),src:ECNH.source(s.code)}:null;
+  openDrawer(s.code,`<h4>${s.name} · ${s.type}</h4><p>${s.desc}</p>
+   <div class="mini"><b>载体</b><span>${s.carrier}</span></div><div class="mini"><b>输入 / 输出</b><span>${s.io}</span></div><div class="mini"><b>实现难度</b><span>${s.effort}</span></div>
+   <h4>运行时实现 · 可调用代码</h4>
+   <div class="mini"><b>${rt?'已接入 ECNH.invoke() · 运行时 v1.0':'运行时未加载'}</b><span>${rt?'输入 Schema：'+Object.keys(rt.schema).join('、')+'<br>示例输入：'+esc(JSON.stringify(rt.demo).slice(0,150))+'…':'请确认 ecnh-skills.js 与本页面在同一目录'}</span></div>
+   ${rt?`<div class="mini mono" style="font-size:10.5px;white-space:pre-wrap;color:var(--cyan);max-height:170px;overflow:auto"><b style="font-size:11px;color:var(--text)">run() 源码摘录</b><span>${esc(rt.src.slice(0,620))}…</span></div>`:''}
+   <h4>被这些机器人调用</h4>${users.map(b=>`<div class="mini"><b>${b.no} ${b.name}</b><span>${b.mvp}</span></div>`).join('')}
+   <h4>落地建议</h4><p>${s.effort==='低'?'属于 M1 技能先行批次，0–2 周即可交付只读版本，无需牌照与资金权限。':s.effort==='中'?'建议先以规则引擎/模拟盘交付，再按 M4 或 M7 接入真实流程。':'需合约审计与持牌合作方，放入 M6 沙盒批次。'}</p>
+   <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap"><button class="btn primary" id="dUseSkill">把该技能加入生成器 →</button><a class="btn" href="skills-lab.html?skill=${s.id}">在实验室运行 →</a></div>`);
+  $('#dUseSkill').onclick=()=>{if(!state.skills.includes(id)){if(state.skills.length>=5)state.skills.shift();state.skills.push(id)}syncBuilder();closeDrawer();document.getElementById('builder').scrollIntoView({behavior:'smooth'});toast('已挂载 '+s.code)};
+}
+
+/* ============ EVENTS ============ */
+function bind(){
+  $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('ecnh_agent_theme',t);toast(t==='dark'?'深色主题':'浅色主题')};
+  $('#regionSearch').oninput=e=>renderRegions(e.target.value);
+  $('#mxTable').addEventListener('click',e=>{const c=e.target.closest('.mcell');if(c)comboDrawer(c.dataset.reg,c.dataset.ind)});
+  $('#botGrid').addEventListener('click',e=>{const c=e.target.closest('[data-bot]');if(c)botDrawer(c.dataset.bot)});
+  $('#skillGrid').addEventListener('click',e=>{const c=e.target.closest('[data-skill]');if(c)skillDrawer(c.dataset.skill)});
+  $('#indGrid').addEventListener('click',e=>{const c=e.target.closest('[data-indcard]');if(c){state.ind=c.dataset.indcard;syncBuilder();generate();document.getElementById('builder').scrollIntoView({behavior:'smooth'})}});
+  $$('[data-botfilter]').forEach(b=>b.onclick=()=>{$$('[data-botfilter]').forEach(x=>x.classList.remove('on'));b.classList.add('on');state.botfilter=b.dataset.botfilter;renderBots()});
+  $('#selRegion').onchange=e=>state.region=e.target.value;
+  $('#selInd').onchange=e=>state.ind=e.target.value;
+  $('#selMethod').onchange=e=>state.method=e.target.value;
+  $('#selCycle').onchange=e=>state.cycle=+e.target.value;
+  $('#pickBots').addEventListener('click',e=>{const b=e.target.closest('[data-pb]');if(!b)return;const id=b.dataset.pb;if(state.bots.includes(id))state.bots=state.bots.filter(x=>x!==id);else{if(state.bots.length>=3){toast('最多启用 3 个机器人');return}state.bots.push(id);const bot=B(id);bot.skills.forEach(s=>{if(!state.skills.includes(s)&&state.skills.length<5)state.skills.push(s)})}syncBuilder()});
+  $('#pickSkills').addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!b)return;const id=b.dataset.ps;if(state.skills.includes(id))state.skills=state.skills.filter(x=>x!==id);else{if(state.skills.length>=5){toast('最多挂载 5 个技能');return}state.skills.push(id)}syncBuilder()});
+  $('#genBtn').onclick=generate;
+  $('#resetBtn').onclick=()=>{state.region='SG';state.ind='AS';state.bots=[];state.skills=[];state.method='M1';state.cycle=6;state.plan=null;syncBuilder();$('#planTitle').textContent='方案预览';$('#planFit').textContent='';$('#planBody').innerHTML='<div class="empty"><div><div class="big">10 × 10</div><p>已重置。选好组合后点击「生成落地方案」。</p></div></div>';toast('已重置')};
+  $('#copyBtn').onclick=()=>state.plan?copyText(planText(state.plan)):toast('请先生成方案');
+  $('#mdBtn').onclick=()=>state.plan?download((state.plan.title.replace(/[^\w\u4e00-\u9fa5]/g,'_'))+'.md',planText(state.plan),'text/markdown;charset=utf-8'):toast('请先生成方案');
+  $('#jsonBtn').onclick=()=>{if(!state.plan)return toast('请先生成方案');const d=state.plan;download('ecnh-agent-plan.json',JSON.stringify({title:d.title,region:d.reg.name,city:d.reg.city,regulator:d.reg.reg,industry:d.ind.name,sizeT:d.ind.size,method:d.m.n+' '+d.m.name,cycleWeeks:d.cyc,fit:d.f,bots:d.bots.map(b=>b.id+':'+b.name),skills:d.skills.map(s=>s.code),steps:d.steps.map(s=>s.replace(/<[^>]+>/g,'')),compliance:d.compliance,kpis:d.kpis},null,2),'application/json')};
+  $('#saveBtn').onclick=()=>{if(!state.plan)return toast('请先生成方案');const d=state.plan,id='P'+Date.now().toString().slice(-8);state.saved.push({id,title:d.title,date:new Date().toLocaleString('zh-CN'),text:planText(d),cfg:{region:state.region,ind:state.ind,bots:state.bots.slice(),skills:state.skills.slice(),method:state.method,cycle:state.cycle}});localStorage.setItem('ecnh_agent_plans',JSON.stringify(state.saved));renderSaved();toast('已存入方案库')};
+  $('#savedList').addEventListener('click',e=>{const l=e.target.closest('[data-load]'),d=e.target.closest('[data-del]');if(l){const p=state.saved.find(x=>x.id===l.dataset.load);if(p&&p.cfg){Object.assign(state,p.cfg);syncBuilder();generate();if(p.text){const pre=document.createElement('div');pre.className='pblock';pre.innerHTML=`<h4>来源方案 · 技能实验室写回</h4><div class="mini"><b>${esc(p.title)}</b><span>该方案由 10 技能运行时真实调用生成，已按保存配置重新生成完整 MVP 方案；闭环证据链与原始文本保存在方案库中。</span></div>`;$('#planBody').prepend(pre)}toast('已载入 '+p.id)}}if(d){state.saved=state.saved.filter(x=>x.id!==d.dataset.del);localStorage.setItem('ecnh_agent_plans',JSON.stringify(state.saved));renderSaved();toast('已删除')}});
+  $('#clearSaved').onclick=()=>{if(!state.saved.length)return toast('方案库为空');state.saved=[];localStorage.setItem('ecnh_agent_plans','[]');renderSaved();toast('方案库已清空')};
+  $('#loopGrid').addEventListener('click',e=>{const c=e.target.closest('[data-loop]');if(c){state.loop=+c.dataset.loop;renderLoop()}});
+  $('#caCopy').onclick=()=>copyText($('#caText').textContent.trim());
+  $('#mask').onclick=closeDrawer;$('#drawerClose').onclick=closeDrawer;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id,a=$(`#nav a[href="#${id}"]`);if(a){$$('#nav a').forEach(x=>x.classList.remove('on'));a.classList.add('on')}}})},{rootMargin:'-25% 0px -65% 0px'});
+  $$('main section').forEach(s=>io.observe(s));
+}
+
+/* ============ INIT ============ */
+(function init(){
+  const t=localStorage.getItem('ecnh_agent_theme');if(t)document.documentElement.dataset.theme=t;
+  renderMatrix();renderRegions();renderIndustries();renderBots();renderSkills();renderMethods();renderLoop();renderLinks();renderBuilder();renderSaved();bind();refreshLoopChip();
+  window.addEventListener('storage',e=>{if(e.key==='ecnh_agent_loop')refreshLoopChip();if(e.key==='ecnh_agent_plans'){state.saved=JSON.parse(localStorage.getItem('ecnh_agent_plans')||'[]');renderSaved()}});
+  $$('[data-botfilter="all"]')[0].classList.add('on');
+})();
+</script>
+</body>
+</html>

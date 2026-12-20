@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eCNH Agent 技能实验室 · 10 技能运行时与闭环执行器</title>
+<meta name="description" content="eCNH Agent 10 个技能的可运行代码、schema、单技能调试、机器人流水线与 7 步闭环执行器。中国大陆除外。">
+<style>
+:root{--bg:#070b13;--bg2:#0b1120;--panel:#101827;--panel2:#151f31;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--text:#e9eef8;--muted:#8a97ad;--faint:#5d6a80;--gold:#e9b45c;--gold2:#f7d694;--cyan:#4fd6c1;--violet:#9b8cf8;--red:#e4706c;--glow:rgba(233,180,92,.14);--shadow:0 18px 48px rgba(0,0,0,.42)}
+html[data-theme="light"]{--bg:#f4f7fc;--bg2:#eaf0f8;--panel:#fff;--panel2:#f2f6fd;--line:rgba(16,28,50,.10);--line2:rgba(16,28,50,.18);--text:#14203a;--muted:#5b6b85;--faint:#8290a6;--gold:#a9700d;--gold2:#c68b1b;--cyan:#0f8a78;--violet:#6a55d8;--red:#c0453f;--glow:rgba(169,112,13,.10);--shadow:0 16px 40px rgba(30,54,92,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 10% -10%,var(--glow),transparent 70%),radial-gradient(700px 460px at 92% 5%,rgba(79,214,193,.07),transparent 70%)}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1400px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;white-space:nowrap}
+.brand .mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1204;display:grid;place-items:center;font-weight:900;font-size:14px}
+.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:.16em;line-height:1}
+.nav{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line2);background:var(--panel2);color:var(--text);padding:8px 13px;border-radius:9px;font-size:12.5px;font-weight:650;transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1204;border-color:transparent;font-weight:800}
+.btn.sm{padding:5px 10px;font-size:11.5px;border-radius:8px}
+.btn.ghost{background:transparent}
+.iconbtn{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--muted);display:grid;place-items:center}
+.iconbtn:hover{color:var(--gold);border-color:var(--gold)}
+.hero{padding:44px 0 28px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;font-size:11px;letter-spacing:.2em;color:var(--gold);border:1px solid var(--line2);background:var(--glow);padding:5px 12px;border-radius:99px;font-weight:700}
+.hero h1{font-size:clamp(27px,3.4vw,42px);margin:16px 0 10px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold),var(--gold2) 50%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:14px;max-width:900px;margin:0 0 18px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px 15px;min-width:130px}
+.stat .v{font-size:21px;font-weight:850;color:var(--gold2);line-height:1.1}
+.stat .k{font-size:11px;color:var(--muted);margin-top:3px}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:16px;padding:26px 0 60px;align-items:start}
+.side{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}
+.pane h3{font-size:13px;margin:0 0 4px}
+.pane .sub{font-size:11px;color:var(--faint);margin:0 0 12px}
+.slist{display:flex;flex-direction:column;gap:5px}
+.sitem{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);transition:.16s;text-align:left;width:100%;color:var(--muted)}
+.sitem:hover{border-color:var(--line2);color:var(--text)}
+.sitem.on{border-color:var(--gold);background:var(--glow);color:var(--gold)}
+.sitem .sid{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--faint);width:22px;flex:none}
+.sitem.on .sid{color:var(--gold)}
+.sitem .sc{font-size:11.5px;font-weight:650;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sitem .dot{width:6px;height:6px;border-radius:50%;background:var(--faint);flex:none}
+.sitem .dot.ok{background:var(--cyan)}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.blist{display:flex;flex-wrap:wrap;gap:5px}
+.blist button{font-size:11px;padding:5px 8px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.blist button:hover{border-color:var(--gold);color:var(--gold)}
+.main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.head{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.head .code{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.head .nm{font-size:13px;color:var(--muted);margin-top:3px}
+.head p{font-size:12.8px;color:var(--muted);margin:11px 0 0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.t{font-size:10.5px;padding:3px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.t.g{color:var(--gold);border-color:rgba(233,180,92,.35);background:var(--glow)}
+.t.c{color:var(--cyan);border-color:rgba(79,214,193,.3)}
+.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);padding:0 20px}
+.tabs button{border:0;background:transparent;color:var(--muted);padding:10px 14px;font-size:12.5px;font-weight:650;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--gold);border-bottom-color:var(--gold)}
+.tabbody{padding:18px 20px 20px}
+.hide{display:none!important}
+textarea.editor{width:100%;min-height:220px;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;color:var(--cyan);padding:13px;font-size:12px;line-height:1.6;outline:none;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+textarea.editor:focus{border-color:var(--gold)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:11px 0}
+.hint{font-size:11.5px;color:var(--faint)}
+.result{margin-top:14px}
+.rhead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.badge{font-size:11px;font-weight:800;padding:4px 10px;border-radius:7px}
+.badge.ok{background:rgba(79,214,193,.14);color:var(--cyan);border:1px solid rgba(79,214,193,.3)}
+.badge.err{background:rgba(228,112,108,.14);color:var(--red);border:1px solid rgba(228,112,108,.3)}
+pre.out{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:11.8px;line-height:1.6;color:var(--text);overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+pre.src{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:11.8px;line-height:1.6;color:var(--cyan);overflow:auto;max-height:520px;white-space:pre;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+table.sch{width:100%;border-collapse:collapse;font-size:12px}
+table.sch th,table.sch td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+table.sch th{color:var(--gold);font-size:10.5px;letter-spacing:.1em}
+table.sch td:first-child{color:var(--cyan);font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+table.sch td{color:var(--muted)}
+.loopbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.ls{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:11.5px;min-height:96px}
+.ls .n{font-size:10px;letter-spacing:.1em;color:var(--gold);font-weight:800}
+.ls h4{font-size:12.5px;margin:6px 0 5px}
+.ls p{margin:0;color:var(--muted);font-size:10.8px;line-height:1.5}
+.ls.ok{border-color:rgba(79,214,193,.4)}
+.ls.err{border-color:var(--red)}
+.delta{margin-top:13px;background:var(--glow);border:1px solid rgba(233,180,92,.3);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:14px 16px;font-size:12.5px}
+.delta b{color:var(--gold2)}
+.logs{margin-top:14px;max-height:210px;overflow:auto;font-size:11.5px}
+.logrow{display:flex;gap:9px;padding:5px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+.logrow .tm{color:var(--faint);flex:none;font-family:ui-monospace,Consolas,monospace}
+.logrow .sk{color:var(--cyan);flex:none}
+.logrow .st{margin-left:auto;flex:none}
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:30px 0 40px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;font-size:12px;color:var(--muted)}
+footer b{color:var(--text)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--panel2);border:1px solid var(--gold);color:var(--text);padding:10px 18px;border-radius:10px;font-size:12.5px;z-index:100;opacity:0;pointer-events:none;transition:.25s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none}.steps{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mark">e</span><span>eCNH AGENT<small>SKILLS LAB</small></span></a>
+  <div class="nav">
+    <a class="btn sm" href="index.html#skills">← 返回专题 · 10 技能</a>
+    <a class="btn sm" href="index.html#loop">闭环链路</a>
+    <a class="btn sm" href="index.html#builder">方案生成器</a>
+    <a class="btn sm" href="ecnh-skills.js" download="ecnh-skills.js">下载运行时</a>
+    <button class="iconbtn" id="themeBtn" title="切换明暗主题">◐</button>
+  </div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">RUNTIME v1.0 · 中国大陆除外</span>
+  <h1>eCNH Agent <em>技能实验室</em></h1>
+  <p>10 个技能在这里是<strong>真正可运行的代码</strong>，不是描述卡片：统一注册表、schema 校验、错误处理、证据链与事件总线；技能可单独调试、可组成 10 条机器人流水线，也可一键跑通 7 步闭环，把运行结果回写到专题页的方案库与机会矩阵。</p>
+  <div class="stats">
+    <div class="stat"><div class="v mono">10</div><div class="k">可运行技能</div></div>
+    <div class="stat"><div class="v mono">10</div><div class="k">机器人流水线</div></div>
+    <div class="stat"><div class="v mono">7</div><div class="k">闭环执行步骤</div></div>
+    <div class="stat"><div class="v mono" id="statRuns">0</div><div class="k">本次会话调用次数</div></div>
+    <div class="stat"><div class="v mono" id="statOk">0</div><div class="k">成功调用</div></div>
+  </div>
+</div></header>
+
+<div class="wrap layout">
+  <aside class="side">
+    <div class="pane">
+      <h3>技能注册表</h3><p class="sub">点击选中，右侧可运行 / 查看源码</p>
+      <div class="slist" id="slist"></div>
+      <div class="divider"></div>
+      <h3>机器人流水线</h3><p class="sub">点击运行该机器人的技能编排</p>
+      <div class="blist" id="blist"></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="pane" style="padding:0">
+      <div style="padding:20px 20px 0">
+        <div class="code mono" id="hCode">ecnh.fx.peg</div>
+        <div class="nm" id="hName">汇率锚定与偏离度</div>
+        <p id="hDesc"></p>
+        <div class="tags" id="hTags"></div>
+      </div>
+      <div class="tabs" id="tabs" style="margin-top:14px">
+        <button data-tab="run" class="on">运行调试</button><button data-tab="src">实现代码</button><button data-tab="schema">输入 Schema</button>
+      </div>
+      <div class="tabbody" id="tabRun">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:13px">输入参数（JSON）</b><span class="hint">可直接编辑后运行；字段说明见「输入 Schema」</span></div>
+        <textarea class="editor mono" id="editor" spellcheck="false"></textarea>
+        <div class="row">
+          <button class="btn primary" id="runBtn">运行此技能 →</button>
+          <button class="btn" id="demoBtn">载入示例</button>
+          <button class="btn" id="formatBtn">格式化</button>
+          <span class="hint" id="runHint">调用 ECNH.invoke(code, input)</span>
+        </div>
+        <div class="result" id="result"></div>
+      </div>
+      <div class="tabbody hide" id="tabSrc">
+        <div class="row" style="margin-top:0"><button class="btn sm" id="srcCopy">复制源码</button><button class="btn sm" id="srcDl">下载 .js</button><a class="btn sm" href="ecnh-skills.js" download>下载完整运行时</a><span class="hint">代码来自 ecnh-skills.js 的真实 run() 实现</span></div>
+        <pre class="src" id="srcBox"></pre>
+      </div>
+      <div class="tabbody hide" id="tabSchema"><table class="sch" id="schTable"></table></div>
+    </div>
+
+    <div class="pane" id="loopPane">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div><h3>7 步闭环执行器</h3><p class="sub" style="margin:0">Discover → Compose → Validate → Deploy → Settle → Measure → Iterate，每步调用一个真实技能</p></div>
+        <div class="loopbar" style="margin:0 0 0 auto"><button class="btn primary" id="loopBtn">运行完整闭环 →</button><button class="btn" id="toPlanBtn">结果写入专题方案库</button></div></div>
+      <div class="steps" id="loopSteps" style="margin-top:15px"></div>
+      <div id="deltaBox"></div>
+    </div>
+
+    <div class="pane">
+      <div style="display:flex;align-items:center;gap:10px"><div><h3>执行日志</h3><p class="sub" style="margin:0">运行时事件流 · 每次调用都生成证据引用</p></div><button class="btn sm ghost" id="clearLogs" style="margin-left:auto">清空</button></div>
+      <div class="logs" id="logs"></div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <div style="flex:1;min-width:280px"><b>eCNH Agent 技能运行时 v1.0</b><br>纯本地实现、无外部依赖；浏览器 window.ECNH / Node require()。所有资金动作标记 requiresConfirmation，默认不广播交易。<br><span style="color:var(--faint)">范围：中国大陆除外。eCNH 非 e-CNY、非持牌稳定币；本页为技术验证，不构成投资、法律或税务建议。</span></div>
+  <div style="min-width:220px"><b>闭环衔接</b><br><a href="index.html#skills" style="color:var(--gold)">专题 · 10 技能 →</a><br><a href="index.html#builder" style="color:var(--gold)">专题 · 方案生成器 →</a><br><a href="index.html#ecnh" style="color:var(--gold)">专题 · eCNH 信息与链接 →</a><br><a href="https://orbmarkets.io/token/7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">Orb Markets · eCNH 市场 ↗</a></div>
+</div></footer>
+<div id="toast"></div>
+
+<script src="ecnh-skills.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const BOT_SKILLS={S1:['B1','B4','B9'],S2:['B2','B7','B8'],S3:['B2','B3','B5','B8'],S4:['B1','B4','B9'],S5:['B5','B6'],S6:['B2','B7','B8'],S7:['B9'],S8:['B3','B10'],S9:['B8','B10','B2'],S10:['B10','B3','B4']};
+let current='S1',runs=0,oks=0,lastLoop=null,lastResult=null;
+const SK=ECNH.list();
+const byId={};SK.forEach(s=>byId[s.id]=s);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function stamp(){const d=new Date();return d.toTimeString().slice(0,8)}
+function bump(ok){runs++;if(ok)oks++;$('#statRuns').textContent=runs;$('#statOk').textContent=oks}
+function renderSide(){
+  $('#slist').innerHTML=SK.map(s=>`<button class="sitem ${s.id===current?'on':''}" data-s="${s.id}"><span class="sid">${s.id}</span><span class="sc mono">${s.code}</span><span class="dot" data-dot="${s.id}"></span></button>`).join('');
+  $('#blist').innerHTML=Object.keys(ECNH.PIPELINES).map(b=>`<button data-b="${b}">${b} ${ECNH.PIPELINES[b].name}</button>`).join('');
+}
+function renderHead(){
+  const s=byId[current];
+  $('#hCode').textContent=s.code;$('#hName').textContent=s.name+' · '+s.type;$('#hDesc').textContent=s.desc;
+  $('#hTags').innerHTML=`<span class="t g">${s.id}</span><span class="t">${s.carrier}</span><span class="t ${s.effort==='低'?'c':''}">实现难度 ${s.effort}</span>`+BOT_SKILLS[s.id].map(b=>`<span class="t">被 ${b} 调用</span>`).join('');
+  $('#editor').value=JSON.stringify(ECNH.demo(s.code),null,2);
+  $('#srcBox').textContent=ECNH.source(s.code);
+  const sc=ECNH.schema(s.code);
+  $('#schTable').innerHTML='<thead><tr><th>字段</th><th>类型</th><th>必填</th><th>默认</th><th>说明</th></tr></thead><tbody>'+Object.keys(sc).map(k=>`<tr><td>${k}</td><td>${sc[k].type}</td><td>${sc[k].required?'是':'否'}</td><td class="mono">${sc[k].default===undefined?'—':esc(JSON.stringify(sc[k].default))}</td><td>${esc(sc[k].note||'')}</td></tr>`).join('')+'</tbody>';
+}
+function select(id){current=id;renderSide();renderHead();$('#result').innerHTML='';lastResult=null;setTab('run')}
+function setTab(t){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));['run','src','schema'].forEach(x=>$('#tab'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hide',x!==t))}
+function renderResult(r){
+  lastResult=r;
+  const ok=r.ok;
+  let extra='';
+  if(ok&&r.evidence)extra=`<div class="hint" style="margin-top:8px">证据 ${esc(r.evidence.ref)} · ${esc(r.evidence.at)} · 摘要 ${esc(r.evidence.digest)}</div>`;
+  $('#result').innerHTML=`<div class="rhead"><span class="badge ${ok?'ok':'err'}">${ok?'OK · 执行成功':'ERROR · '+esc(r.error||'FAILED')}</span><span class="hint mono">${esc(r.skill||'')}</span><span class="hint">${r.latencyMs} ms</span><span class="hint">${esc(r.ts||stamp())}</span>${ok?'<button class="btn sm" id="resCopy" style="margin-left:auto">复制结果</button><button class="btn sm" id="resDl">下载 .json</button>':''}</div><pre class="out">${esc(JSON.stringify(ok?r.output:{error:r.error,detail:r.detail},null,2))}</pre>${extra}`;
+  if(ok){$('#resCopy').onclick=()=>copy(JSON.stringify(r,null,2));$('#resDl').onclick=()=>dl((r.id||'result')+'_'+r.skill.replace(/\./g,'-')+'.json',JSON.stringify(r,null,2),'application/json')}
+}
+function copy(t){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>toast('已复制')).catch(()=>fb())}else fb();function fb(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('已复制')}catch(e){toast('复制失败')}a.remove()}}
+function dl(n,t,type){const b=new Blob([t],{type:type||'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+function runSkill(){
+  let inp;
+  try{inp=JSON.parse($('#editor').value)}catch(e){toast('JSON 解析失败：'+e.message);return}
+  const r=ECNH.invoke(byId[current].code,inp);
+  bump(r.ok);renderResult(r);
+  const d=document.querySelector(`[data-dot="${current}"]`);if(d)d.classList.toggle('ok',r.ok);
+  renderLogs();
+  if(r.ok)toast(byId[current].code+' 执行成功');else toast('执行失败：'+r.error);
+}
+function renderLogs(){
+  const L=ECNH.logs().filter(x=>x.skill).slice(-40).reverse();
+  $('#logs').innerHTML=L.length?L.map(x=>`<div class="logrow"><span class="tm">${esc((x.ts||'').slice(11,19)||stamp())}</span><span class="sk mono">${esc(x.skill)}</span><span>${x.ok?'返回结构化结果':'错误 '+esc(x.error||'')}</span><span class="st" style="color:${x.ok?'var(--cyan)':'var(--red)'}">${x.ok?'OK':'ERR'}</span></div>`).join(''):'<div class="hint">暂无调用记录</div>';
+}
+function summarize(o){
+  if(!o)return '无输出';
+  const keys=['status','alert','state','allowed','reason','deviationPct','priceImpactPct','annualGrowthPct','withinCap','settledCalls','paymentId','escrowId','eventCount','settlementCount','version','conclusion','conditionsMet'];
+  const hits=keys.filter(k=>o[k]!==undefined).slice(0,3).map(k=>k+'='+(typeof o[k]==='object'?JSON.stringify(o[k]):o[k]));
+  return hits.length?hits.join(' · '):Object.keys(o)[0]+' 等 '+Object.keys(o).length+' 项输出';
+}
+function renderLoop(res){
+  $('#loopSteps').innerHTML=ECNH.LOOP_STEPS.map((s,i)=>{const r=res?res.steps[i]:null;return `<div class="ls ${r?(r.ok?'ok':'err'):''}"><div class="n">STEP ${s.step}</div><h4>${s.name}</h4><p>${r?esc(summarize(r.output)):esc(s.skill)}</p><p style="color:var(--faint);margin-top:6px">${r?r.latencyMs+' ms · '+(r.ok?'OK':'ERR'):'待运行'}</p></div>`}).join('');
+  if(!res){$('#deltaBox').innerHTML='';return}
+  const d=res.matrixDelta;
+  $('#deltaBox').innerHTML=`<div class="delta"><b>STEP 07 回流完成 · ${res.passed}/${res.total} 步通过 · ${res.latencyMs} ms</b><br>矩阵修正：${esc(d.note||'')}<br>下一版方案：${esc(res.nextPlan.version)} · 重点组合 ${esc(res.nextPlan.focus)} · 建议调整 ${esc(res.nextPlan.adjustment)}<br><span style="color:var(--faint)">结果已写入 localStorage，专题页的「运行时回流」指标与方案库可读取。</span></div>`;
+}
+function runLoop(){
+  lastLoop=ECNH.runLoop();
+  localStorage.setItem('ecnh_agent_loop',JSON.stringify({ts:lastLoop.ts,passed:lastLoop.passed,total:lastLoop.total,matrixDelta:lastLoop.matrixDelta,nextPlan:lastLoop.nextPlan,volume:(lastLoop.steps[5].output||{}).volume,settlementCount:(lastLoop.steps[5].output||{}).settlementCount}));
+  bump(lastLoop.ok);renderLoop(lastLoop);renderLogs();
+  $$('[data-dot]').forEach(d=>d.classList.add('ok'));
+  toast('闭环运行完成 '+lastLoop.passed+'/'+lastLoop.total);
+  $('#loopPane').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function writePlan(){
+  if(!lastLoop)return toast('请先运行完整闭环');
+  const d=lastLoop.matrixDelta,focus=lastLoop.nextPlan.focus,title='技能运行时闭环 · '+focus+' 落地方案';
+  const text=`# ${title}\n\n生成时间：${new Date().toLocaleString('zh-CN')} · eCNH Agent 技能实验室\n\n## 闭环执行结果\n- 步骤：${lastLoop.passed}/${lastLoop.total} 通过，耗时 ${lastLoop.latencyMs} ms\n- 重点组合：${focus}\n- 矩阵修正：${d.note||''}\n- 建议调整：${lastLoop.nextPlan.adjustment}\n- 结算量：${(lastLoop.steps[5].output||{}).volume||0} · 结算笔数：${(lastLoop.steps[5].output||{}).settlementCount||0}\n\n## 七步证据链\n${lastLoop.steps.map(s=>`- STEP ${s.step} ${s.name} · ${s.skill} · ${s.ok?'OK':s.error} · ${s.evidence?s.evidence.ref:'—'}`).join('\n')}\n\n## 接入专题\n在专题页方案生成器中载入本方案，可继续配置辖区、行业、机器人与技能并导出完整 MVP 方案。\n\n---\n范围：中国大陆除外。eCNH 非 e-CNY、非持牌稳定币；本方案为技术验证，不构成投资建议。\n`;
+  let arr=[];try{arr=JSON.parse(localStorage.getItem('ecnh_agent_plans')||'[]')}catch(e){arr=[]}
+  const id='P'+Date.now().toString().slice(-8);
+  arr.push({id,title,date:new Date().toLocaleString('zh-CN'),text,cfg:{region:(d.topRegion&&['SG','AE','HK','US','CH','MT','TH','UK','CY','BS'].includes(d.topRegion))?d.topRegion:'HK',ind:(d.topIndustry&&['LH','AS','CRE','PF','OG','AM','GI','AP','TEL','ENG'].includes(d.topIndustry))?d.topIndustry:'CRE',bots:['B5','B2'],skills:['S3','S5','S2','S6'],method:'M1',cycle:6}});
+  localStorage.setItem('ecnh_agent_plans',JSON.stringify(arr));
+  toast('已写入专题方案库（'+id+'）');
+}
+function bind(){
+  $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('ecnh_agent_theme',t);toast(t==='dark'?'深色主题':'浅色主题')};
+  $('#slist').onclick=e=>{const b=e.target.closest('[data-s]');if(b)select(b.dataset.s)};
+  $('#blist').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const r=ECNH.runBot(b.dataset.b);bump(r.ok);renderLogs();
+    $('#result').innerHTML=`<div class="rhead"><span class="badge ${r.ok?'ok':'err'}">${r.ok?'OK':'PARTIAL'} · ${r.bot} ${esc(r.name)}</span><span class="hint">${r.passed}/${r.total} 技能通过</span><span class="hint">${r.latencyMs} ms</span><button class="btn sm" id="resCopy" style="margin-left:auto">复制结果</button></div><pre class="out">${esc(JSON.stringify(r,null,2))}</pre>`;
+    $('#resCopy').onclick=()=>copy(JSON.stringify(r,null,2));
+    $$('[data-dot]').forEach(d=>{if(r.steps.some(s=>s.skill===byId[d.dataset.dot].code&&s.ok))d.classList.add('ok')});
+    toast(r.bot+' 流水线 '+r.passed+'/'+r.total);};
+  $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)};
+  $('#runBtn').onclick=runSkill;
+  $('#demoBtn').onclick=()=>{$('#editor').value=JSON.stringify(ECNH.demo(byId[current].code),null,2);toast('已载入示例输入')};
+  $('#formatBtn').onclick=()=>{try{$('#editor').value=JSON.stringify(JSON.parse($('#editor').value),null,2);toast('已格式化')}catch(e){toast('JSON 解析失败')}};
+  $('#srcCopy').onclick=()=>copy(ECNH.source(byId[current].code));
+  $('#srcDl').onclick=()=>dl(current+'_'+byId[current].code.replace(/\./g,'-')+'.js','/* '+byId[current].code+' — '+byId[current].name+' */\n'+ECNH.source(byId[current].code)+'\n','text/javascript;charset=utf-8');
+  $('#loopBtn').onclick=runLoop;$('#toPlanBtn').onclick=writePlan;
+  $('#clearLogs').onclick=()=>{ECNH.clearLogs();renderLogs();toast('日志已清空')};
+  ECNH.on('skill:done',()=>{});
+}
+(function init(){
+  const t=localStorage.getItem('ecnh_agent_theme');if(t)document.documentElement.dataset.theme=t;
+  const q=new URLSearchParams(location.search),sid=q.get('skill');
+  if(sid&&byId[sid])current=sid;
+  renderSide();renderHead();renderLoop(null);renderLogs();bind();
+  try{const c=JSON.parse(localStorage.getItem('ecnh_agent_loop')||'null');if(c){$('#deltaBox').innerHTML=`<div class="delta"><b>上次闭环结果（${esc(c.ts.slice(0,19).replace('T',' '))}）</b><br>${c.passed}/${c.total} 步通过 · ${esc((c.matrixDelta||{}).note||'')}<br>重点组合 ${esc((c.nextPlan||{}).focus||'')} · 建议调整 ${esc((c.nextPlan||{}).adjustment||'')}</div>`}}catch(e){}
+  if(sid&&byId[sid])runSkill();
+  if(q.get('loop')==='1')runLoop();
+})();
+</script>
+</body>
+</html>
